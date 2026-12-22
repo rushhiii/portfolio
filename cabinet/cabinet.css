@@ -1,0 +1,62 @@
+/* Walnut, brass, and paper labels. The pictures carry the colour; the page stays out of the way. */
+:root { --dark: #0e0705; --shell: #ecd9b4; --paper: #e8d8b4; --ink: #24140c; --face: "Hepta Slab", Rockwell, Georgia, serif; --out: cubic-bezier(.2, .8, .2, 1); color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--dark); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--shell); font: 400 1rem/1.55 var(--face); }
+button, a { font: inherit; color: inherit; }
+button { appearance: none; padding: 0; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--shell); outline-offset: 3px; border-radius: 3px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 2px 26px; }
+h1 { margin: 0; font-size: 1rem; font-weight: 700; }
+h1 span { font-weight: 400; }
+#room { min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+#stage picture, #poster { display: block; width: 100%; height: auto; }
+article { max-width: 34rem; margin: 3rem auto; padding: 22px 24px 14px; background: var(--paper); color: var(--ink); border-radius: 3px; }
+article:focus { outline: none; }
+h2 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+article p { margin: 0 0 .8rem; text-wrap: pretty; }
+article a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; font-weight: 600; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.shot { display: block; margin: 0 0 18px; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1.75; object-fit: cover; object-position: 50% 0; border-radius: 2px; }
+.face { display: block; width: 108px; height: 108px; border-radius: 50%; margin: 0 0 16px; }
+#move, #tag { display: none; }
+
+/* with the script: one screen, a lamp, and things to pick up */
+.js body { position: fixed; inset: 0; overflow: hidden; }
+.js header { position: absolute; z-index: 2; inset: 0 0 auto; padding-top: max(2px, env(safe-area-inset-top)); text-shadow: 0 1px 3px #0009; pointer-events: none; transition: opacity 300ms; }
+.js header button { pointer-events: auto; }
+.js main, .js #stage { position: absolute; inset: 0; }
+.js #stage { overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+.js #poster { position: absolute; left: 0; top: 0; width: 2200px; max-width: none; transform-origin: 0 0; filter: brightness(.55); }
+#light { display: none; }
+.js #light { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; }
+.lit #light { opacity: 1; }
+.js #spots > * { position: absolute; left: 0; top: 0; color: transparent; font-size: 1px; overflow: hidden; border-radius: 6px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.js #tag { display: block; position: absolute; left: 0; top: 0; padding: 3px 11px 4px; background: var(--paper); color: var(--ink); border-radius: 2px; font-weight: 600; font-size: .9375rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 140ms; }
+.js #tag.on { opacity: 1; }
+.js article { display: none; }
+.js #cards { position: absolute; z-index: 3; right: max(26px, 4vw); top: 50%; width: min(410px, 42vw); translate: 0 -50%; visibility: hidden; opacity: 0; transform: translateX(28px) rotate(1.2deg); transition: transform 420ms var(--out), opacity 200ms, visibility 0s 420ms; background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: 0 1px 0 #fff6 inset, 0 26px 50px -12px #000c; max-height: calc(100% - 32px); overflow: auto; overscroll-behavior: contain; }
+.js .open #cards { visibility: visible; opacity: 1; transform: none; transition: transform 460ms var(--out) 90ms, opacity 200ms 90ms, visibility 0s; }
+.js article.on { display: block; margin: 0; padding-bottom: 4px; background: none; }
+.js #move { display: flex; justify-content: space-between; margin: 0 24px; padding: 4px 0 8px; border-top: 1px solid #24140c40; }
+#move button { min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+#cards :focus-visible { outline-color: var(--ink); }
+.js .open header { opacity: 0; }
+.js .open header button { pointer-events: none; }
+@media (hover: hover) { #room:hover, article a:hover, #move button:hover { text-decoration-thickness: 2px; } }
+@media (max-aspect-ratio: 1/1) {
+  header { padding: 0 16px; }
+  .js #cards { right: 0; left: 0; margin: auto; top: auto; bottom: 0; width: min(100%, 560px); translate: none; transform: translateY(40px); max-height: 66%; border-radius: 6px 6px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .js article.on { padding: 20px 20px 2px; }
+  .js #move { margin: 0 20px; }
+  .shot { margin-bottom: 14px; }
+  .shot img { aspect-ratio: 2.1; }
+  .face { width: 84px; height: 84px; }
+  h2 { font-size: 1.5rem; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .js .shot, .js .face { display: none; } }
+header * { white-space: nowrap; }
+@media (max-width: 480px) { h1 span { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
