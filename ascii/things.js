@@ -31,7 +31,7 @@ export function rushi() {
   const me = { group: g, wave: -1, ready: false };
   me.load = new GLTFLoader().loadAsync("/ascii/rushi.glb").then(({ scene }) => {
     // Black hair on a black page would vanish, so the darks are lifted until they can be typed.
-    const lift = { hair: 0x9a7a66, hair2: 0xb8937a, iris: 0x8a4a26, beard: 0x5e4033, shirt: 0x3f3b46, frame: 0xfff4dc, eye: 0x080605, skin: 0xe09a70, skin_warm: 0xbf7756, book: 0xc4364c, lip: 0xff8a72 };
+    const lift = { hair: 0xa58468, hair2: 0xc09b7c, eye: 0x2a1208, skin: 0xe8a274, skin_warm: 0xc97f5c, lip: 0x5a1f18, frame: 0xfff4dc, steel: 0xfff4dc, hood: 0xc9344e, cord: 0x3a1018, jacket: 0x4d5a63, zip: 0xe8ac52, denim: 0x7fb6d6, denim_in: 0xb9dcec };
     scene.traverse((o) => {
       if (!o.isMesh) return;
       const m = o.material;
@@ -39,7 +39,8 @@ export function rushi() {
       m.metalness = 0;
       m.roughness = m.name.startsWith("hair") ? 0.38 : 0.75;
     });
-    scene.position.y = -1.62;
+    scene.scale.setScalar(1.5);
+    scene.position.y = -2.92;
     g.add(scene);
     [me.head, me.arm, me.book] = ["Head", "ArmWave", "ArmBook"].map((n) => scene.getObjectByName(n));
     me.ready = true;
@@ -54,7 +55,7 @@ export function rushi() {
     if (me.wave < 0) return;
     me.wave += dt;
     const up = ease(clamp(me.wave / 0.35, 0, 1)) * (1 - ease(clamp((me.wave - 1.9) / 0.45, 0, 1)));
-    me.arm.rotation.z = -up * (1.95 + (calm ? 0 : Math.sin(me.wave * 11) * 0.26));
+    me.arm.rotation.z = -up * (2.3 + (calm ? 0 : Math.sin(me.wave * 11) * 0.26));
     g.position.y = calm ? 0 : Math.sin(clamp(me.wave / 0.42, 0, 1) * Math.PI) * 0.12;
     if (me.wave > 2.4) { me.wave = -1; me.arm.rotation.z = 0; }
   };
