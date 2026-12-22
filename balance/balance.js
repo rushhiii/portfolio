@@ -13,10 +13,9 @@ const LAST = "write";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // The faces come first: everything is measured with them, and nothing listens until they are in.
-await Promise.race([
-  Promise.all([document.fonts.load('400 100px "Boldonse"'), document.fonts.load('700 20px "Schibsted Grotesk"')]),
-  wait(1500),
-]);
+const faces = Promise.all(['400 100px "Boldonse"', '700 20px "Schibsted Grotesk"'].map((f) => document.fonts.load(f)));
+let late = true;
+await Promise.race([faces.then(() => { late = false; }, () => {}), wait(1500)]);
 
 const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -74,7 +73,7 @@ function fitName() {
   name.style.setProperty("--name-size", `${(100 * room) / wide}px`);
 }
 
-function size() {
+function size(again = true) {
   const was = plan;
   plan = small.matches ? TALL : WIDE;
   fitName();
@@ -89,6 +88,7 @@ function size() {
     $("main").style.minHeight = `${plan.height * u + name.offsetHeight * 0.8}px`;
   }
   if (small.matches) $("main").style.minHeight = "";
+  if (again && root.clientWidth !== W) { size(false); return; } // a scrollbar came or went
   const wide = Math.min(Math.max(W / (plan.width * u), 1), small.matches ? 1.15 : 1.3);
   if (was !== plan || Math.abs(wide - spread) > 0.01) {
     spread = wide;
@@ -411,6 +411,9 @@ addEventListener("resize", () => {
   if (taken) place(document.getElementById(taken), taken);
   draw();
 });
+
+// On a slow line the faces can land after all; the name is then fitted again.
+if (late) faces.then(() => requestAnimationFrame(() => { size(); draw(); }), () => {});
 
 const start = projects.find((id) => location.hash === `#${id}`);
 if (still.matches || start) {
