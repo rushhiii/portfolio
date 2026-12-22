@@ -32,7 +32,7 @@ a { color: inherit; }
   --u: min(100vw / 430, 1.45px);
   position: relative;
   width: calc(430 * var(--u));
-  height: calc(1850 * var(--u));
+  height: calc(1910 * var(--u));
   margin-inline: auto;
 }
 body::before {
@@ -112,6 +112,16 @@ body::before {
 .enso img { width: 92%; height: auto; margin: 1% auto 0; }
 .enso-name { position: absolute; left: calc(16 * var(--u)); bottom: calc(10 * var(--u)); font: 400 calc(17 * var(--u))/1.3 var(--display); }
 
+/* ---------- clothbound book */
+.book { --w: 150; --h: 208; }
+.book .paper { border-radius: calc(2 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)); color: #fbeee6; text-align: center;
+  background: linear-gradient(90deg, rgb(0 0 0 / .22) 0 2%, transparent 3% 8%, rgb(0 0 0 / .3) 9.5%, rgb(255 255 255 / .12) 11.5%, transparent 14%),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .07) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 3px), #8c4038;
+  box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #efe8d6, calc(4 * var(--u)) calc(4 * var(--u)) 0 #6d2f29; }
+.ribbon { position: absolute; left: 62%; bottom: calc(-24 * var(--u)); width: calc(9 * var(--u)); height: calc(40 * var(--u)); background: #d9b48f; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); }
+.book-name { position: absolute; inset: calc(48 * var(--u)) calc(6 * var(--u)) auto calc(20 * var(--u)); font: 400 calc(21 * var(--u))/1.2 var(--display); }
+.book-line { position: absolute; inset: auto calc(14 * var(--u)) calc(22 * var(--u)) calc(28 * var(--u)); font-size: calc(12.5 * var(--u)); line-height: 1.35; text-wrap: balance; }
+
 /* ---------- fanfold printout */
 .printout { --w: 336; --h: 176; }
 .printout .paper {
@@ -159,8 +169,10 @@ body::before {
 .enso     { --x: 122; --y: 1000; --r: -1.5deg; }
 .manual   { --x: 328; --y: 1052; --r: 3deg; }
 .printout { --x: 206; --y: 1288; --r: -1deg; }
-.card     { --x: 274; --y: 1466; --r: 1.5deg; }
-.envelope { --x: 198; --y: 1646; --r: -1.5deg; }
+.book     { --x: 82; --y: 1500; --w: 136; --h: 190; --r: -2deg; }
+.book-name { font-size: calc(18 * var(--u)); }
+.card     { --x: 290; --y: 1478; --w: 250; --r: 1.5deg; }
+.envelope { --x: 206; --y: 1716; --r: -1.5deg; }
 
 /* ---------- laptop plan: the whole desk on one screen */
 @media (min-width: 1102px) and (min-aspect-ratio: 5/4) {
@@ -173,12 +185,14 @@ body::before {
   .resume   { --w: 420; --h: 580; }
   .resume   { --x: 276; --y: 372; --r: 1.4deg; }
   .flag     { left: auto; right: calc(-86 * var(--u)); bottom: calc(26 * var(--u)); width: calc(130 * var(--u)); justify-items: end; padding-right: calc(15 * var(--u)); }
-  .calendar { --x: 610; --y: 142; --r: -4deg; }
-  .stamps   { --x: 826; --y: 160; --r: 2.5deg; }
-  .enso     { --x: 1092; --y: 154; --r: -2.5deg; }
+  .calendar { --x: 594; --y: 140; --r: -4deg; }
+  .stamps   { --x: 786; --y: 152; --w: 189; --h: 225; --r: 2.5deg; }
+  .enso     { --x: 988; --y: 146; --w: 188; --h: 210; --r: -2deg; }
+  .book     { --x: 1176; --y: 150; --w: 150; --h: 208; --r: 3deg; }
   .printout { --x: 720; --y: 398; --r: -1.5deg; }
-  .card     { --x: 1064; --y: 374; --r: 1.8deg; }
+  .card     { --x: 1064; --y: 374; --w: 268; --r: 1.8deg; }
   .envelope { --x: 760; --y: 594; --r: 1.6deg; }
+  .book-name { font-size: calc(21 * var(--u)); }
   .manual   { --x: 1052; --y: 580; --r: 5deg; }
 }
 
@@ -191,7 +205,7 @@ body::before {
 [data-lamp="on"] .night { opacity: 1; }
 [data-lamp="on"] { background: #2b2a22; }
 
-.controls { position: absolute; z-index: 60; top: calc(1772 * min(100vw / 430, 1.45px)); right: max(16px, env(safe-area-inset-right)); display: flex; gap: 8px; }
+.controls { position: absolute; z-index: 60; top: calc(1832 * min(100vw / 430, 1.45px)); right: max(16px, env(safe-area-inset-right)); display: flex; gap: 8px; }
 button { font: 600 .9375rem/1 var(--text); color: inherit; cursor: pointer; }
 .controls button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: #2e3424; color: #fff; }
 .controls button:hover { background: #1f2418; }
