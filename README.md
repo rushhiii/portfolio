@@ -502,6 +502,8 @@ Update `projects.json` with your project data:
 
 <img src="https://img.shields.io/badge/Contributions-Welcome-28A745?style=for-the-badge&logo=github&logoColor=white" alt="Contributions">
 
+Fixes and suggestions are welcome as pull requests. The site itself is [all rights reserved](./LICENSE), so please do not reuse it as your own.
+
 1. **Fork** the repository
 2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
 3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
