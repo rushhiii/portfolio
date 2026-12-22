@@ -1,0 +1,55 @@
+/* Sunflower and bark. Night swaps them. */
+:root { --ground: #eab43c; --ink: #33200a; --edge: 28px; --foot: 60px; --text: "Newsreader", "Iowan Old Style", Georgia, serif; --out: cubic-bezier(.2, .8, .2, 1); }
+[data-night="on"] { --ground: #251807; --ink: #f0c25a; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; transition: background-color 500ms var(--out); }
+body { margin: 0; color: var(--ink); font: 500 1.125rem/1.4 var(--text); font-optical-sizing: none; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: .08em; border-radius: 2px; }
+::selection { background: var(--ink); color: var(--ground); }
+main { position: relative; margin: 20px var(--edge) 0; min-height: calc(100dvh - var(--foot) - 20px); }
+#text { margin: 0; font-size: clamp(1.7rem, 3.4vw, 4rem); line-height: 1.12; letter-spacing: -.022em; font-variation-settings: "opsz" 72; }
+#text b { font-weight: 500; }
+.pic { display: inline-block; height: .74em; aspect-ratio: 1.6; vertical-align: -.04em; overflow: hidden; border-radius: .09em; }
+.pic.round, .pic.ring { aspect-ratio: 1; }
+.pic.round { border-radius: 50%; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.pic.ring { overflow: visible; }
+.ring i { display: block; height: 100%; background: currentColor; -webkit-mask: url(/grows/img/enso-ink.webp) center / 112% no-repeat; mask: url(/grows/img/enso-ink.webp) center / 112% no-repeat; }
+
+/* set by the script: every word is a loose piece */
+.set main { height: calc(100dvh - var(--foot) - 20px); min-height: 0; }
+.set.tall main { height: var(--height); }
+.set #text { position: absolute; inset: 0; }
+.word { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 60%; }
+.moving .word { will-change: transform; }
+.word.gone { pointer-events: none; }
+.word a { text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .12em; }
+.word a.pic { text-decoration: none; transition: scale 260ms var(--out); }
+.word button { appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: .06em; text-underline-offset: .13em; font-variation-settings: inherit; }
+.word button::after { content: "+"; display: inline-block; width: .5em; margin-left: .04em; font-size: .62em; line-height: 0; vertical-align: .52em; text-align: center; transition: rotate 380ms var(--out); }
+.word button[aria-expanded="true"] { text-decoration-color: transparent; }
+.word button[aria-expanded="true"]::after { rotate: 135deg; opacity: .55; }
+@media (hover: hover) { .word button:hover { text-decoration-style: solid; } .word button[aria-expanded="true"]:hover { text-decoration-color: currentColor; } .word a:hover { text-decoration-thickness: .09em; } }
+.start button::after { animation: nudge 2.6s var(--out) 1.6s 3; }
+@keyframes nudge { 0%, 60%, 100% { scale: 1; } 20% { scale: 1.6; rotate: 90deg; } 40% { scale: 1; rotate: 90deg; } }
+
+#peek { position: fixed; z-index: 3; left: 0; top: 0; width: 400px; pointer-events: none; opacity: 0; transition: opacity 140ms; }
+#peek.on { opacity: 1; }
+#peek img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+footer { display: flex; align-items: center; gap: 0 24px; min-height: var(--foot); padding: 0 var(--edge) env(safe-area-inset-bottom); }
+footer nav { display: flex; gap: 0 20px; }
+footer a, footer button { display: inline-flex; align-items: center; min-height: 44px; font: inherit; color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+footer button { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; }
+#count { margin-left: auto; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { footer a:hover, footer button:hover { text-decoration-thickness: 2px; } }
+@media (max-width: 760px) {
+  :root { --edge: 20px; --foot: 96px; }
+  body { font-size: 1.0625rem; }
+  footer { flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+  footer nav { order: 1; width: 100%; justify-content: space-between; }
+  #count { margin: 0; }
+}
+@media (scripting: enabled) { html:not(.set) :is(main, footer) { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; animation: none !important; } }
