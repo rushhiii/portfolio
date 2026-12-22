@@ -1,0 +1,71 @@
+/* Two inks: a rose ground and a burgundy ink. Night swaps them. */
+:root {
+  --ground: #e2a898;
+  --ink: #450d19;
+  --face: "Libre Caslon Condensed", "Iowan Old Style", Georgia, serif;
+  --ui: "Instrument Sans", system-ui, sans-serif;
+  --edge: 28px;
+  --foot: 56px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-night="on"] { --ground: #250c13; --ink: #e9b3a4; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; transition: background-color 500ms var(--ease); }
+body { margin: 0; color: var(--ink); font: 400 1rem/1.45 var(--ui); overflow-x: clip; }
+img { display: block; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+::selection { background: var(--ink); color: var(--ground); }
+
+#page { position: relative; margin: 22px var(--edge) 0; min-height: calc(100dvh - var(--foot) - 22px); }
+#text { font: 500 clamp(1.9rem, 4.1vw, 4.5rem)/1.04 var(--face); letter-spacing: -.012em; }
+#text h1 { display: inline; margin: 0; font: inherit; letter-spacing: inherit; }
+.ending { display: none; }
+
+/* Once set by the script, every word is a loose piece of type. */
+.is-set #text { position: absolute; inset: 0; }
+.is-set .word { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 0; }
+.is-set .word[data-off] { visibility: hidden; }
+.is-moving .word { will-change: transform; }
+
+/* A project: dotted until it has been opened, solid after. */
+#text a { text-decoration: underline dotted; text-decoration-thickness: .055em; text-underline-offset: .13em; text-decoration-skip-ink: none; }
+#text a.is-seen, #text .ending a, #text .word[data-group="ending"] a { text-decoration-style: solid; }
+#text a[aria-expanded="true"] { background: var(--ink); color: var(--ground); text-decoration-color: transparent; box-shadow: .1em 0 0 var(--ink), -.1em 0 0 var(--ink); }
+@media (hover: hover) { #text a:hover { text-decoration-style: solid; text-decoration-thickness: .1em; } }
+
+.portrait, .plate { position: absolute; left: 0; top: 0; }
+.portrait { width: var(--pw, 300px); z-index: 3; }
+html:not(.is-set) .portrait { position: static; margin: 24px auto 0; }
+.portrait img { width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.portrait .dusk, [data-night="on"] .portrait .day { display: none; }
+[data-night="on"] .portrait .dusk { display: block; }
+.can-drag .portrait, .can-drag .plate { cursor: grab; touch-action: none; }
+.can-drag .is-held { cursor: grabbing; }
+
+.plate { width: var(--w, 440px); z-index: 2; transform-origin: 0 0; }
+.plate img { width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.plate p { margin-top: 12px; text-wrap: pretty; }
+.plate .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 2px; }
+.plate .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.plate a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+@media (hover: hover) { .plate a:hover, footer a:hover { text-decoration-thickness: 2px; } }
+.ring { display: block; width: 100%; aspect-ratio: 1; background: var(--ink); -webkit-mask: url(/sentence/img/enso-ink.webp) center / 108% no-repeat; mask: url(/sentence/img/enso-ink.webp) center / 108% no-repeat; }
+.round p { text-align: center; }
+.round .links { justify-content: center; }
+
+footer { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; min-height: var(--foot); padding: 0 var(--edge) env(safe-area-inset-bottom); pointer-events: none; }
+footer nav { display: flex; gap: 0 22px; }
+footer a, footer button { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9375rem/1 var(--ui); pointer-events: auto; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+footer button { padding: 0 0 0 12px; border: 0; background: none; color: inherit; cursor: pointer; }
+footer button::before { content: ""; width: 15px; height: 15px; margin-right: 9px; border-radius: 50%; border: 2px solid; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform 500ms var(--ease); }
+footer button[aria-pressed="true"]::before { transform: rotate(180deg); }
+
+@media (max-width: 899px), (max-aspect-ratio: 6/5) {
+  :root { --edge: 20px; }
+  footer nav { gap: 0 18px; }
+}
+@media (scripting: enabled) { html:not(.is-shown) :is(#page, footer) { opacity: 0; } .is-shown :is(#page, footer) { transition: opacity 600ms var(--ease); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition-duration: 0s !important; } }
