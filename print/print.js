@@ -1,5 +1,7 @@
 /* Rubbing a print. Each sheet has a mask that fills where the hand has pressed;
    the carved image shows only through that mask. */
+import { cheer, tally } from "./menu.js";
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -223,6 +225,9 @@ class Print {
     baren.classList.remove("on");
     button.disabled = true;
     button.textContent = "Printed";
+    this.el.classList.add("bang");
+    setTimeout(() => this.el.classList.remove("bang"), 700);
+    cheer();
     inkEdges(this.id);
     say();
     poster();
@@ -336,6 +341,7 @@ function say() {
   $("#count").textContent = done.size === 0 ? "Everything you print is hung together on this sheet, with your own rubbing in the ink."
     : done.size === prints.size ? "All eight, rubbed by you. No one else’s will have quite the same ink. Take it with you."
       : `${done.size} of ${prints.size} so far, with your own rubbing in the ink. The faint ones are still waiting for paper.`;
+  tally(done.size, prints.size);
   $("#rest").hidden = done.size === prints.size;
   $("#clean").hidden = done.size === 0;
 }
@@ -409,4 +415,5 @@ if (!done.has("portrait")) {
     if (!still.matches) await new Promise(requestAnimationFrame);
   }
   if (over !== first) first.last = null;
+  first.el.classList.add("hint");
 }
