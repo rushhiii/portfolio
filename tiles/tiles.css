@@ -1,0 +1,60 @@
+/* Heavy enamel tiles on a sage floor. */
+:root { --floor: #b3c29a; --ink: #1c1a17; --sans: "Rethink Sans", "Avenir Next", Arial, sans-serif; --toy: "Rammetto One", "Rethink Sans", sans-serif; --out: cubic-bezier(.2, .8, .2, 1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--floor); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 500 1.0625rem/1.45 var(--sans); }
+button { appearance: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#floor { display: flex; flex-wrap: wrap; gap: 14px; padding: 20px; }
+.letters { display: flex; gap: 14px; margin: 0; }
+.tile { --s: 100; position: relative; display: grid; width: 190px; height: 190px; padding: 0; border-radius: 14px; background: var(--bg); color: var(--fg); text-decoration: none; overflow: hidden; }
+.letter { width: 90px; height: 90px; place-items: center; font: 400 calc(var(--s) * .62px)/1 var(--toy); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover b { position: absolute; left: .72em; bottom: .5em; right: .4em; font-weight: 800; font-size: clamp(15px, calc(var(--s) * .165px), 30px); line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+.viora svg { inset: 0 0 auto; height: 82%; }
+.scriptable svg { inset: 0 0 auto; height: 86%; }
+.enso .ring { position: absolute; left: 14%; right: 14%; top: 5%; bottom: 23%; background: var(--fg); -webkit-mask: url(/tiles/img/enso-ink.webp) center / contain no-repeat; mask: url(/tiles/img/enso-ink.webp) center / contain no-repeat; }
+.marginalia svg { inset: 0 0 auto; height: 76%; }
+.cards svg, .klyvanta svg { inset: 0 0 auto; height: 88%; }
+.prompt { position: absolute; left: .3em; top: 50%; translate: 0 -62%; font: 800 calc(var(--s) * .8px)/1 var(--sans); display: flex; align-items: center; gap: .1em; }
+.prompt i { width: .5em; height: .74em; background: currentColor; animation: blink 1.1s steps(2, jump-none) infinite; }
+@keyframes blink { from { opacity: 1; } to { opacity: 0; } }
+.face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chip { place-items: center; }
+.chip b { font-weight: 800; font-size: clamp(15px, calc(var(--s) * .3px), 34px); letter-spacing: -.035em; line-height: 1; }
+#bar { padding: 0 20px; }
+#bar p { margin: 0; font-weight: 600; }
+#tidy, #card { display: none; }
+#cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; padding: 20px; }
+article { padding: 16px; border-radius: 14px; background: var(--bg); color: var(--fg); }
+article img { display: block; width: 100%; height: auto; border-radius: 6px; }
+article .big { width: 130px; }
+h2 { margin: 16px 0 6px; font-size: 1.9rem; line-height: 1; font-weight: 800; letter-spacing: -.045em; }
+article p { margin: 0 0 8px; text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; font-weight: 700; }
+.links a, #shut { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+
+/* with the script, everything is loose */
+.js body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; }
+.js #floor { position: absolute; inset: 0; display: block; padding: 0; touch-action: none; }
+.js .letters { display: contents; }
+.js .tile { position: absolute; left: 0; top: 0; overflow: visible; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; will-change: transform; border-radius: calc(var(--s) * .13px);
+  box-shadow: calc(var(--sx) * .34px) calc(var(--sy) * .34px) 0 var(--side), calc(var(--sx) * .67px) calc(var(--sy) * .67px) 0 var(--side), calc(var(--sx) * 1px) calc(var(--sy) * 1px) 0 var(--side), calc(var(--sx) * 2.1px) calc(var(--sy) * 2.1px) 14px #2a331a73; }
+.tile svg, .face img { border-radius: inherit; }
+.js .tile.held { cursor: grabbing; }
+.js .tile.away { visibility: hidden; }
+.js #cards { display: none; }
+.js #bar { position: absolute; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 58px; padding: 0 22px env(safe-area-inset-bottom); background: var(--ink); color: #fff4dc; }
+.js #tidy { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 2px; }
+#bar :focus-visible { outline-color: #fff4dc; }
+#card { width: min(430px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 16px; overflow: auto; }
+#card[open] { display: block; }
+#card::backdrop { background: #2a331a59; }
+#card article { padding: 18px 20px 0; border-radius: 0; }
+#card:focus-visible { outline: none; }
+#card a:focus-visible, #shut:focus-visible { outline-color: currentColor; }
+#shut { width: 100%; padding: 0 20px 8px; background: var(--bg); color: var(--fg); }
+@media (max-width: 440px) { .js #bar { padding: 0 14px env(safe-area-inset-bottom); font-size: .9375rem; } }
+#bar * { white-space: nowrap; }
+@media (max-height: 480px) { #card { width: min(640px, calc(100vw - 32px)); } #card article { display: grid; grid-template-columns: 190px 1fr; gap: 0 18px; } #card article img { grid-row: 1 / 9; } #card h2 { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .prompt i { animation: none; } }
