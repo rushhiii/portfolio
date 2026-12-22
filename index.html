@@ -1,723 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO Meta Tags -->
-    <title>Rushi's Portfolio</title>
-    <meta name="description"
-        content="Tirth Patel (Rushi) - Computer Science student at Toronto Metropolitan University. Passionate full-stack developer specializing in Python, JavaScript, AI/ML, and automation. View my projects and experience.">
-    <meta name="keywords"
-        content="Rushi, Tirth Patel, Computer Science, Full Stack Developer, Python Developer, JavaScript, AI, Machine Learning, Toronto Metropolitan University, Portfolio, Web Development, Software Engineer">
-    <meta name="author" content="Tirth Patel">
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
-
-    <!-- Google Search Console Verification (Add your verification code) -->
-    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE"> -->
-
-    <!-- Open Graph Meta Tags (Social Media) -->
-    <meta property="og:title" content="Rushi's Portfolio | Computer Science Student & Developer">
-    <meta property="og:description"
-        content="Computer Science student passionate about creating innovative solutions and exploring AI. Check out my projects and experience in full-stack development.">
-    <meta property="og:image" content="https://rushii-portfolio.netlify.app/assets/ele/repo_banner.png">
-    <meta property="og:url" content="https://rushii-portfolio.netlify.app">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Rushi's Portfolio">
-
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Rushi's Portfolio | Computer Science Student & Developer">
-    <meta name="twitter:description"
-        content="Computer Science student passionate about creating innovative solutions and exploring AI. Check out my projects and experience.">
-    <meta name="twitter:image" content="https://rushii-portfolio.netlify.app/assets/ele/repo_banner.png">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://rushii-portfolio.netlify.app/">
-
-    <!-- Favicon and Icons -->
-    <link rel="icon" type="image/png" href="./assets/ele/logo_variations/fav_icon.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="./assets/ele/logo_variations/fav_icon.png" />
-    <link rel="shortcut icon" href="./assets/ele/logo_variations/fav_icon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/ele/logo_variations/web_icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Tirth Patel",
-      "alternateName": "Rushi",
-      "description": "Computer Science student at Toronto Metropolitan University passionate about full-stack development, AI, and automation",
-      "jobTitle": "Computer Science Student & Full-Stack Developer",
-      "url": "https://rushii-portfolio.netlify.app",
-      "image": "https://rushii-portfolio.netlify.app/assets/ele/profile_pic.png",
-      "sameAs": [
-        "https://github.com/rushhiii",
-        "https://linkedin.com/in/tirth-patel-52a123343",
-        "https://www.instagram.com/the.tirth12",
-        "https://linktr.ee/its.rushi"
-      ],
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Toronto Metropolitan University"
-      },
-      "knowsAbout": [
-        "Python Programming",
-        "JavaScript Development", 
-        "Full-Stack Development",
-        "Artificial Intelligence",
-        "Machine Learning",
-        "Web Development",
-        "C/C++ Programming",
-        "Java Programming",
-        "Database Management",
-        "Git Version Control"
-      ],
-      "email": "rushiofficial1205@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Toronto",
-        "addressRegion": "Ontario",
-        "addressCountry": "Canada"
-      }
-    }
-    </script>
-
-    <!-- Structured Data for Portfolio Projects -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "Rushi's Portfolio Projects",
-      "itemListElement": [
-        {
-          "@type": "SoftwareApplication",
-          "position": 1,
-          "name": "Scriptable iOS Widgets",
-          "description": "A collection of Scriptable app widgets for iOS that provide useful information and functionality right on your home screen.",
-          "programmingLanguage": ["JavaScript"],
-          "applicationCategory": "Productivity",
-          "operatingSystem": "iOS",
-          "url": "https://github.com/rushhiii/Scriptable-IOSWidgets",
-          "author": {
-            "@type": "Person",
-            "name": "Tirth Patel"
-          }
-        },
-        {
-          "@type": "WebSite",
-          "position": 2,
-          "name": "Rushi Bashfolio",
-          "description": "A unique terminal-style portfolio website that showcases skills and projects through an interactive command-line interface.",
-          "programmingLanguage": ["JavaScript", "CSS", "HTML"],
-          "url": "https://rushi-bashfolio.netlify.app",
-          "author": {
-            "@type": "Person",
-            "name": "Tirth Patel"
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "position": 3,
-          "name": "GitHub Widget",
-          "description": "Track your GitHub stats with dynamic layouts and theme support on iOS home screen using Scriptable.",
-          "programmingLanguage": ["JavaScript"],
-          "applicationCategory": "Productivity",
-          "operatingSystem": "iOS",
-          "url": "https://github.com/rushhiii/Scriptable-IOSWidgets",
-          "author": {
-            "@type": "Person",
-            "name": "Tirth Patel"
-          }
-        }
-      ]
-    }
-    </script>
-
-    <!-- Stylesheets and Fonts -->
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"> -->
-    <!-- <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.0.0/css/whiteboard-semibold.css"> -->
-    <!-- <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.0.0/css/sharp-duotone-solid.css"> -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/v7.0.0/css/all.min.css"> -->
-    <!-- <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.0.0/css/regular.css"> -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tirth Patel (Rushi)</title>
+<meta name="description" content="Tirth Patel, who goes by Rushi, studies computer science in Toronto. His projects hang here as a mobile: take one down and the rest find a new balance.">
+<meta name="theme-color" content="#a9c9c2">
+<link rel="icon" href="/balance/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/balance/img/icon-180.png">
+<script src="/balance/night.js"></script>
+<link rel="stylesheet" href="/balance/fonts.css">
+<link rel="stylesheet" href="/balance/balance.css">
+<script src="/balance/balance.js" type="module"></script>
 </head>
-
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loading-content">
-            <div class="loading-logo">
-                <img src="./assets/ele/letter_logo_gl.png" alt="Logo" class="loading-logo-img">
-                <div class="loading-logo-glow"></div>
-            </div>
-            <div class="loading-text">
-                <h1 class="loading-title">
-                    <span class="loading-word">Welcome</span>
-                    <span class="loading-word">to</span>
-                    <span class="loading-word">my</span>
-                    <span class="loading-word">portfolio.</span>
-                </h1>
-            </div>
-        </div>
-        <div class="loading-particles">
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="./assets/ele/letter_logo_gl.png" alt="Logo" class="logo-img">
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <!-- <li><a href="./nexus_card.html" class="nav-link">Profile Card</a></li> -->
-            </ul>
-            <div class="nav-actions">
-                <a href="https://github.com/rushhiii/Website-Portfolio" class="github-repo-btn" target="_blank"
-                    rel="noopener noreferrer" aria-label="Visit GitHub Repository">
-                    <!-- <i class="fab fa-link"></i> -->
-                    <span>Visit Repo</span>
-                    <!-- <i class="fa-solid fa-arrow-up-right-from-square"></i> -->
-                    <i class="fa-solid fa-square-arrow-up-right"></i>
-                    <!-- <i class="fa-light fa-square-arrow-up-right"></i> -->
-                </a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-background">
-            <div class="hero-grid"></div>
-            <div class="floating-elements">
-                <div class="floating-card parallax-medium" data-speed="2">
-                    <i class="fab fa-python"></i>
-                </div>
-                <div class="floating-card parallax-fast" data-speed="3">
-                    <i class="fab fa-java"></i>
-                </div>
-                <div class="floating-card parallax-slow" data-speed="2.5">
-                    <i class="fas fa-terminal"></i>
-                </div>
-                <div class="floating-card parallax-medium" data-speed="1.5">
-                    <i class="fab fa-js-square"></i>
-                </div>
-                <div class="floating-card parallax-fast" data-speed="1">
-                    <i class="fab fa-react"></i>
-                </div>
-                <!-- <div class="floating-card" data-speed="1.8">
-                    <i class="fab fa-css3-alt"></i>
-                </div> -->
-            </div>
-        </div>
-
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    Hi, I'm <span class="text-gradient">Tirth Patel</span>
-                </h1>
-                <p class="hero-subtitle">
-                    <span class="typing-text">Computer Science Student</span>
-                    <span class="cursor">|</span>
-                </p>
-                <p class="hero-description">
-                    Computer Science student passionate about creating innovative solutions
-                    and exploring the frontiers of artificial intelligence.
-                </p>
-                <div class="hero-actions">
-                    <a href="https://github.com/rushhiii" class="btn btn-primary" target="_blank">
-                        <span>GitHub Profile</span>
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <!-- <a href="./assets/rushi_tech_resume.pdf" class="btn btn-secondary" download="tirth_tech_resume.pdf"> -->
-                    <a href="https://drive.google.com/file/d/1AFxWbSythAmWqBE_o2QydXRP8Iw7eJwI/view?usp=sharing"
-                        class="btn btn-secondary" target="_blank">
-                        <span>Resume</span>
-                        <!-- <i class="fa-solid fa-up-right-from-square"></i> -->
-                        <i class="fa-solid fa-file-lines"></i>
-                        <!-- <i class="fa-solid fa-paperclip"></i> -->
-                        <!-- <i class="fas fa-download"></i> -->
-                    </a>
-                    <a href="./assets/nexus-card/index.html" class="btn btn-secondary" title="visit my nexus card?">
-                        <!-- <span>Nexus Card</span> -->
-                        <i class="fas fa-id-card"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="image-container">
-                    <img src="./assets/ele/profile_pic.png" alt="Tirth Patel - Developer Illustration"
-                        class="profile-image" data-theme-image="true">
-                    <div class="image-glow"></div>
-                </div>
-                <div class="status-badge">
-                    <div class="status-indicator"></div>
-                    <!-- <span>Open to work</span> -->
-                    <!-- <span>On summer break</span> -->
-                    <!-- <span>Looking for Co=Op, Summer 2026</span> -->
-                    <span>Full-time student
-                        <!-- <br>Looking for Co-Op, Summer 2026 -->
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-            <span>Scroll to explore</span>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-tag">About Me</span>
-                <h2 class="section-title">Crafting Digital Experiences</h2>
-            </div>
-
-            <div class="bento-grid">
-                <div class="bento-card large scroll-reveal-left scroll-stagger-1 glow-border">
-                    <div class="card-content">
-                        <h3>My Journey</h3>
-                        <p>Started coding in Grade 11 with curiosity, now pursuing Computer Science at Toronto
-                            Metropolitan University. What began as simple console apps has evolved into a passion for
-                            creating meaningful digital experiences.</p>
-                        <!-- <h3>My Coding Journey</h3> -->
-                        <!-- <p>I still remember the first time I touched a computer with intention — it was in Grade 11. What started as curiosity about solving logic problems became my obsession. From barely knowing how to type to building automation tools and exploring C, C++, and UNIX, I'm now a 2nd Year Computer Science Student at Toronto Metropolitan University.</p> -->
-                        <div class="journey-stats">
-                            <div class="stat scroll-reveal-scale scroll-stagger-2">
-                                <span class="stat-number">2+</span>
-                                <span class="stat-label">Years Coding</span>
-                            </div>
-                            <div class="stat scroll-reveal-scale scroll-stagger-3">
-                                <span class="stat-number">15+</span>
-                                <span class="stat-label">Projects Built</span>
-                            </div>
-                            <!-- <div class="stat">
-                                <span class="stat-number">10+</span>
-                                <span class="stat-label">Repositories</span>
-                            </div> -->
-                            <!-- <div class="stat">
-                                <span class="stat-number">3.8</span>
-                                <span class="stat-label">GPA</span>
-                            </div> -->
-                            <div class="stat scroll-reveal-scale scroll-stagger-4">
-                                <span class="stat-number">TMU</span>
-                                <span class="stat-label">University</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bento-card scroll-reveal-right scroll-stagger-2">
-                    <div class="card-content">
-                        <div class="card-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <h3>Education</h3>
-                        <p>2nd Year Computer Science<br>Toronto Metropolitan University</p>
-                        <!-- <p>2nd Year Computer Science Student<br>Toronto Metropolitan University</p> -->
-                        <span class="card-meta">2023 - Present</span>
-                    </div>
-                </div>
-
-                <div class="bento-card scroll-reveal-right scroll-stagger-3">
-                    <div class="card-content">
-                        <div class="card-icon">
-                            <i class="fas fa-code"></i>
-                            <!-- <i class="fas fa-code"></i> -->
-                        </div>
-                        <h3>Passion</h3>
-                        <!-- <h3>Focus Areas</h3> -->
-                        <div class="focus-tags">
-                            <span class="tag">Full-Stack Development</span>
-                            <span class="tag">AI & ML</span>
-                            <span class="tag">Automation</span>
-                            <!-- <span class="tag">UNIX</span> -->
-                        </div>
-                        <!-- <p style="font-style:italic;margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">Perfection isn't the goal. Precision is.</p> -->
-                    </div>
-                </div>
-
-                <div class="bento-card wide scroll-reveal scroll-stagger-4 glow-border">
-                    <div class="card-content">
-                        <h3>Tech Stack</h3>
-                        <div class="tech-badges">
-                            <div class="tech-badge html scroll-reveal-scale scroll-stagger-1">
-                                <i class="fab fa-html5"></i>
-                                <span>HTML5</span>
-                            </div>
-                            <div class="tech-badge css scroll-reveal-scale scroll-stagger-2">
-                                <i class="fab fa-css3-alt"></i>
-                                <span>CSS3</span>
-                            </div>
-                            <div class="tech-badge javascript scroll-reveal-scale scroll-stagger-3">
-                                <i class="fab fa-js-square"></i>
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="tech-badge python scroll-reveal-scale scroll-stagger-4">
-                                <i class="fab fa-python"></i>
-                                <span>Python</span>
-                            </div>
-                            <div class="tech-badge java scroll-reveal-scale scroll-stagger-5">
-                                <i class="fab fa-java"></i>
-                                <span>Java</span>
-                            </div>
-                            <div class="tech-badge cpp scroll-reveal-scale scroll-stagger-6">
-                                <i class="fas fa-code"></i>
-                                <span>C/C++</span>
-                            </div>
-                            <div class="tech-badge nodejs scroll-reveal-scale scroll-stagger-1">
-                                <i class="fab fa-node-js"></i>
-                                <span>Node.js</span>
-                            </div>
-                            <div class="tech-badge bootstrap scroll-reveal-scale scroll-stagger-2">
-                                <i class="fab fa-bootstrap"></i>
-                                <span>Bootstrap</span>
-                            </div>
-                            <div class="tech-badge git scroll-reveal-scale scroll-stagger-3">
-                                <i class="fab fa-git-alt"></i>
-                                <span>Git</span>
-                            </div>
-                            <div class="tech-badge github scroll-reveal-scale scroll-stagger-4">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </div>
-                            <div class="tech-badge mysql scroll-reveal-scale scroll-stagger-5">
-                                <i class="fas fa-database"></i>
-                                <span>MySQL</span>
-                            </div>
-                            <div class="tech-badge figma scroll-reveal-scale scroll-stagger-6">
-                                <i class="fab fa-figma"></i>
-                                <span>Figma</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GitHub Stats Section -->
-    <!-- <section id="github-stats" class="github-stats">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">GitHub</span>
-                <h2 class="section-title">📊 Developer Statistics</h2>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stats-card">
-                    <div class="card-content">
-                        <h3>🔥 GitHub Activity</h3>
-                        <div class="github-stats-images">
-                            <img src="https://rushhiii-cards.vercel.app/api?username=rushhiii&count_private=true&show_icons=true&rank_icon=github&include_all_commits=true&theme=navy_gold&hide_border=true&border_radius=10&cache_seconds=86400" 
-                                 alt="Rushi's GitHub Stats" loading="lazy">
-                            <img src="https://rushhiii-cards.vercel.app/api/streak?user=rushhiii&theme=navy_gold&hide_border=true&cache_seconds=86400" 
-                                 alt="Rushi's GitHub Streak" loading="lazy">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stats-card">
-                    <div class="card-content">
-                        <h3>💻 Most Used Languages</h3>
-                        <div class="github-stats-images">
-                            <img src="https://rushhiii-cards.vercel.app/api/top-langs?username=rushhiii&layout=compact&theme=navy_gold&hide_border=true&card_width=350&cache_seconds=86400" 
-                                 alt="Top Languages" loading="lazy">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stats-card wide">
-                    <div class="card-content">
-                        <h3>⭐ Featured Repositories</h3>
-                        <div class="featured-repos">
-                            <div class="repo-card">
-                                <h4>🔧 Scriptable-IOSWidgets</h4>
-                                <p>An evolving library of iOS widgets & scripts to supercharge your Apple experience, all built in Scriptable.</p>
-                                <div class="repo-stats">
-                                    <span class="stat"><i class="fas fa-star"></i> 3</span>
-                                    <span class="stat"><i class="fas fa-code-branch"></i> 1</span>
-                                    <span class="stat">JavaScript</span>
-                                </div>
-                                <a href="https://github.com/rushhiii/Scriptable-IOSWidgets" target="_blank" class="repo-link">
-                                    <i class="fab fa-github"></i> View Repository
-                                </a>
-                            </div>
-                            <div class="repo-card">
-                                <h4>💻 Rushi-Bashfolio</h4>
-                                <p>A terminal-style interactive portfolio powered by HTML, CSS, and JavaScript — deployed via Netlify.</p>
-                                <div class="repo-stats">
-                                    <span class="stat"><i class="fas fa-star"></i> 0</span>
-                                    <span class="stat"><i class="fas fa-code-branch"></i> 0</span>
-                                    <span class="stat">JavaScript</span>
-                                </div>
-                                <a href="https://github.com/rushhiii/Rushi-Bashfolio" target="_blank" class="repo-link">
-                                    <i class="fab fa-github"></i> View Repository
-                                </a>
-                            </div>
-                            <div class="repo-card">
-                                <h4>🎓 C-Cpp-Project-Ladder</h4>
-                                <p>Build real C/C++ projects from beginner to advanced — learn core concepts by coding useful, hands-on programs.</p>
-                                <div class="repo-stats">
-                                    <span class="stat"><i class="fas fa-star"></i> 0</span>
-                                    <span class="stat"><i class="fas fa-code-branch"></i> 0</span>
-                                    <span class="stat">C</span>
-                                </div>
-                                <a href="https://github.com/rushhiii/C-Cpp-Project-Ladder" target="_blank" class="repo-link">
-                                    <i class="fab fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stats-card">
-                    <div class="card-content">
-                        <h3>🤝 Let's Connect</h3>
-                        <div class="social-links-github">
-                            <a href="mailto:rushiofficial1205@gmail.com" class="social-link">
-                                <i class="fas fa-envelope"></i>
-                                <span>Email</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/tirth-patel-52a123343" target="_blank" class="social-link">
-                                <i class="fab fa-linkedin"></i>
-                                <span>LinkedIn</span>
-                            </a>
-                            <a href="https://github.com/rushhiii" target="_blank" class="social-link">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="https://rushi-bashfolio.netlify.app" target="_blank" class="social-link">
-                                <i class="fas fa-terminal"></i>
-                                <span>Terminal Portfolio</span>
-                            </a>
-                            <a href="https://www.instagram.com/the.tirth12" target="_blank" class="social-link">
-                                <i class="fab fa-instagram"></i>
-                                <span>Instagram</span>
-                            </a>
-                        </div>
-                        <div class="profile-views">
-                            <img src="https://komarev.com/ghpvc/?username=rushhiii&label=Profile%20Views&color=800080&labelColor=800080&style=flat" 
-                                 alt="Profile Views" loading="lazy">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-tag">Portfolio</span>
-                <h2 class="section-title">Featured Projects</h2>
-            </div>
-
-            <div class="project-filters scroll-reveal-scale scroll-stagger-1">
-                <!-- Filter buttons will be dynamically generated from projects.json -->
-            </div>
-
-            <div class="projects-grid scroll-reveal scroll-stagger-2" id="projectsGrid">
-                <!-- Projects will be loaded dynamically -->
-            </div>
-
-            <div class="projects-cta scroll-reveal scroll-stagger-3">
-                <p>Interested in seeing more?</p>
-                <a href="https://github.com/rushhiii" class="btn btn-outline" target="_blank">
-                    <i class="fab fa-github"></i>
-                    <span>View All on GitHub</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-tag">Get In Touch</span>
-                <h2 class="section-title">Let's Build Something Amazing Together</h2>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-card scroll-reveal-left scroll-stagger-1">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <h3>Email</h3>
-                        <p>rushiofficial1205@gmail.com</p>
-                        <a href="mailto:rushiofficial1205@gmail.com" class="contact-link">Send Message</a>
-                    </div>
-
-                    <div class="contact-card scroll-reveal-left scroll-stagger-2">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <h3>LinkedIn</h3>
-                        <p>Let's connect professionally</p>
-                        <a href="https://linkedin.com/in/tirth-patel-52a123343" target="_blank"
-                            class="contact-link">Connect</a>
-                    </div>
-
-                    <div class="contact-card scroll-reveal-left scroll-stagger-3">
-                        <div class="contact-icon">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <h3>GitHub</h3>
-                        <p>Check out my repositories</p>
-                        <a href="https://github.com/rushhiii" target="_blank" class="contact-link">Follow</a>
-                    </div>
-                </div>
-
-                <form class="contact-form scroll-reveal-right scroll-stagger-2 glow-border" id="contactForm"
-                    name="portfolio-contact" method="POST" data-netlify="true" action="/thank-you"
-                    netlify-honeypot="bot-field">
-                    <input type="hidden" name="form-name" value="portfolio-contact">
-                    <!-- Honeypot field for spam protection -->
-                    <div style="display: none;">
-                        <input name="bot-field">
-                    </div>
-                    <div class="form-group scroll-reveal scroll-stagger-3">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group scroll-reveal scroll-stagger-4">
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group scroll-reveal scroll-stagger-5">
-                        <input type="text" name="subject" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group scroll-reveal scroll-stagger-6">
-                        <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary scroll-reveal-scale scroll-stagger-6">
-                        <span>Send Message</span>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-left">
-                    <div class="footer-logo">
-                        <img src="./assets/ele/letter_logo_gl.png" alt="Logo" class="logo-img">
-                    </div>
-                    <!-- <p>Building the future, one line of code at a time.</p> -->
-                    <p style="font-style:italic">Perfection isn't the goal. Precision is.</p>
-                </div>
-                <div class="footer-right">
-                    <div class="social-links">
-                        <a href="https://github.com/rushhiii" target="_blank" aria-label="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/rushhiii" target="_blank" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="mailto:rushiofficial1205@gmail.com" aria-label="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://www.instagram.com/the.tirth12" target="_blank" aria-label="instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://linktr.ee/its.rushi" target="_blank" aria-label="linktr">
-                            <!-- <img src="./assets/ele/linktree-logo-icon.webp"> -->
-                            <img src="./assets/ele/linktrsvg.svg">
-                        </a>
-                        <a href="./assets/nexus-card/index.html" aria-label="Nexus Card">
-                            <i class="fas fa-id-card"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; <span id="currentYear"></span> Tirth Patel. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-    <!-- Scripts -->
-    <script src="./assets/js/script.js"></script>
-    <script>
-        const cards = document.querySelectorAll('.project-card');
-
-        cards.forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                card.style.transition = 'all 0.05s ease-out';
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)';
-            });
-
-            card.addEventListener('mousemove', (e) => {
-                if (!isLoaded) return;
-
-                const cardRect = card.getBoundingClientRect();
-                const cardCenterX = cardRect.left + cardRect.width / 2;
-                const cardCenterY = cardRect.top + cardRect.height / 2;
-
-                const deltaX = e.clientX - cardCenterX;
-                const deltaY = e.clientY - cardCenterY;
-
-                const rotateX = (deltaY / cardRect.height) * -15;
-                const rotateY = (deltaX / cardRect.width) * 15;
-
-                const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-                const maxDistance = Math.sqrt(cardRect.width * cardRect.width + cardRect.height * cardRect.height) / 2;
-                const proximity = 1 - Math.min(distance / maxDistance, 1);
-
-                const scale = 1 + (proximity * 0.05);
-                const translateZ = proximity * 20;
-
-                card.style.transform = `
-                        perspective(1000px) 
-                        rotateX(${rotateX}deg) 
-                        rotateY(${rotateY}deg) 
-                        translateZ(${translateZ}px) 
-                        scale(${scale})
-                    `;
-            });
-        });
-
-    </script>
+<main>
+  <header>
+    <h1>Tirth Patel</h1>
+    <p id="intro">I go by Rushi. I study computer science in Toronto and make things I want to use. <span id="hint">Take one down and the rest will shift.</span></p>
+  </header>
+  <div id="stage">
+    <div id="shadows" aria-hidden="true"></div>
+    <canvas id="wires" aria-hidden="true"></canvas>
+    <a class="piece" id="piece-viora" data-id="viora" href="https://viorastack.vercel.app" aria-label="Viora" draggable="false"><svg viewBox="0 0 164 164" aria-hidden="true"><path d="M0 82A82 82 0 1 1 164 82A82 82 0 1 1 0 82ZM79 30H85V84H79ZM88 78L122 58L125 63L91 83Z" fill-rule="evenodd"/><g><text x="82" y="120" font-size="25" text-anchor="middle">Viora</text></g></svg></a>
+    <a class="piece" id="piece-scriptable" data-id="scriptable" href="https://scriptablehub.vercel.app" aria-label="Scriptable iOS Widgets" draggable="false"><svg viewBox="0 0 106 178" aria-hidden="true"><path d="M14 0H92A14 14 0 0 1 106 14V164A14 14 0 0 1 92 178H14A14 14 0 0 1 0 164V14A14 14 0 0 1 14 0ZM17 34a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM37 34a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM57 34a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM77 34a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM17 54a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM37 54a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM57 54a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM77 54a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM17 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM37 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM57 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM77 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM17 94a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM37 94a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM57 94a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM77 94a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill-rule="evenodd"/><g><text x="53" y="136" font-size="19" text-anchor="middle">Sixteen</text><text x="53" y="157" font-size="19" text-anchor="middle">widgets</text></g></svg></a>
+    <a class="piece" id="piece-enso" data-id="enso" href="https://cyberenso.vercel.app" aria-label="CyberEnsō" draggable="false"><svg viewBox="0 0 152 152" aria-hidden="true"><path d="M106.5 144.5 99.9 147.1 93.0 149.0 86.0 150.3 79.0 150.9 71.9 150.9 64.8 150.2 57.8 148.8 51.0 146.7 44.4 144.0 38.1 140.7 32.2 136.9 26.6 132.4 21.5 127.5 16.8 122.1 12.7 116.3 9.2 110.1 6.3 103.6 4.0 96.9 2.3 90.0 1.3 83.0 1.0 75.9 1.3 68.8 2.4 61.7 4.1 54.8 6.4 48.1 9.3 41.6 12.9 35.5 17.0 29.7 21.7 24.3 26.8 19.4 32.4 15.0 38.3 11.1 44.7 7.9 51.3 5.2 58.1 3.2 65.0 1.8 72.1 1.1 79.2 1.1 86.3 1.7 93.3 3.0 100.1 5.0 106.7 7.6 113.1 10.8 119.1 14.6 124.7 19.0 129.9 23.8 134.6 29.2 138.8 34.9 142.4 41.1 145.4 47.5 147.8 54.2 149.5 61.1 150.6 68.1 151.0 75.2 150.7 82.3 149.8 89.4 148.2 96.3 146.0 103.0 143.1 109.5 139.6 115.7 138.6 115.1 136.8 106.4 138.2 100.0 139.2 93.8 139.6 87.5 139.6 81.4 139.1 75.3 138.1 69.4 136.7 63.7 134.8 58.1 132.5 52.8 129.8 47.7 126.6 42.9 123.1 38.3 119.3 34.1 115.1 30.2 110.6 26.8 105.7 23.7 100.7 21.1 95.4 19.0 89.9 17.4 84.3 16.3 78.6 15.8 72.9 15.9 67.2 16.5 61.6 17.7 56.2 19.5 51.1 21.8 46.2 24.7 41.7 28.0 37.6 31.8 33.9 36.0 30.8 40.5 28.1 45.3 26.0 50.2 24.4 55.3 23.4 60.5 22.9 65.7 22.9 70.9 23.5 75.9 24.5 80.8 25.9 85.5 27.8 90.0 30.0 94.3 32.5 98.2 35.3 101.9 38.4 105.3 41.7 108.4 45.2 111.1 48.9 113.6 52.8 115.7 56.7 117.5 60.8 119.0 65.0 120.1 69.2 120.9 73.5 121.4 77.8 121.4 82.1 121.2 86.4 120.5 90.6 119.5 94.7 118.0Z" fill-rule="evenodd"/><g><text x="76" y="83" font-size="16.5" text-anchor="middle">CyberEnsō</text></g></svg></a>
+    <a class="piece" id="piece-bashfolio" data-id="bashfolio" href="https://rushi-bashfolio.netlify.app" aria-label="Bashfolio" draggable="false"><svg viewBox="0 0 180 108" aria-hidden="true"><path d="M0 0H180V108H0ZM20 24L27 18L46 36L27 54L20 48L33 36ZM54 48H86V55H54Z" fill-rule="evenodd"/><g><text x="20" y="88" font-size="25">Bashfolio</text></g></svg></a>
+    <a class="piece" id="piece-cards" data-id="cards" href="https://rushhiii-cards.vercel.app" aria-label="readme-cards" draggable="false"><svg viewBox="0 0 172 114" aria-hidden="true"><path d="M0 46H43V22H72V0H110V32H142V12H172V114H0Z" fill-rule="evenodd"/><g><text x="86" y="90" font-size="22" text-anchor="middle">readme-cards</text></g></svg></a>
+    <a class="piece" id="piece-klyvanta" data-id="klyvanta" href="https://klyvanta-docs.vercel.app" aria-label="KlyvantaDocs" draggable="false"><svg viewBox="0 0 122 146" aria-hidden="true"><path d="M0 0H88L122 34V146H0ZM88 8V34H114ZM18 32H62V37H18ZM18 48H74V53H18ZM18 64H104V69H18ZM18 80H92V85H18Z" fill-rule="evenodd"/><g><text x="18" y="112" font-size="20">Klyvanta</text><text x="18" y="132" font-size="20">Docs</text></g></svg></a>
+    <a class="piece" id="piece-marginalia" data-id="marginalia" href="https://rushis-confluence.vercel.app" aria-label="Marginalia" draggable="false"><svg viewBox="0 0 156 116" aria-hidden="true"><path d="M78 14C58 -2 24 -3 0 8V104C24 94 58 97 78 116C98 97 132 94 156 104V8C132 -3 98 -2 78 14ZM76 34H80V46H76Z" fill-rule="evenodd"/><g><text x="78" y="74" font-size="23" text-anchor="middle">Marginalia</text></g></svg></a>
+    <a class="piece" id="piece-write" data-id="write" href="mailto:rushiofficial1205@gmail.com" aria-label="Write to me" draggable="false"><svg viewBox="0 0 138 88" aria-hidden="true"><path d="M0 0H138V88H0ZM12 14L69 48L126 14V21L69 55L12 21Z" fill-rule="evenodd"/><g><text x="69" y="77" font-size="20" text-anchor="middle">Write to me</text></g></svg></a>
+  </div>
+</main>
+<footer>
+  <nav aria-label="Elsewhere">
+    <a href="mailto:rushiofficial1205@gmail.com">Email</a>
+    <a href="/assets/rushi_tech_resume.pdf">Resume</a>
+    <a href="https://github.com/rushhiii">GitHub</a>
+    <a href="https://www.linkedin.com/in/rushhiii">LinkedIn</a>
+  </nav>
+  <div class="switches"><button type="button" id="breeze" aria-pressed="true">Breeze</button> <button type="button" id="night" aria-pressed="false">Night</button></div>
+</footer>
+<dialog class="sheet" id="viora" aria-labelledby="viora-name">
+  <h2 id="viora-name" tabindex="-1" autofocus>Viora</h2>
+  <img src="/balance/img/viora.webp" width="1280" height="800" loading="lazy" alt="Viora’s Today page, laid out like a Notion page with live clocks and a calendar">
+  <p>Live widgets for Notion pages: clocks, a calendar, a Pomodoro timer, a habit tracker and more. You set each one up in plain sentences and paste its link. No account needed.</p>
+  <p class="links"><a href="https://viorastack.vercel.app">Open Viora</a> <a href="https://github.com/rushhiii/viora">Source code</a> <button type="button">Hang it back</button></p>
+</dialog>
+<dialog class="sheet" id="scriptable" aria-labelledby="scriptable-name">
+  <h2 id="scriptable-name" tabindex="-1" autofocus>Scriptable iOS Widgets</h2>
+  <img src="/balance/img/scriptable.webp" width="1280" height="800" loading="lazy" alt="The Scriptable Widgets site, headed Sixteen widgets, one quiet design">
+  <p>Sixteen widgets for the iPhone home screen: weather, countdowns, a class schedule, Bible and Gita verses, GitHub stats. Each is one script to paste, and tokens stay in the iOS Keychain.</p>
+  <p class="links"><a href="https://scriptablehub.vercel.app">Try the widgets</a> <a href="https://github.com/rushhiii/Scriptable-iOSWidgets">Source code</a> <button type="button">Hang it back</button></p>
+</dialog>
+<dialog class="sheet" id="enso" aria-labelledby="enso-name">
+  <h2 id="enso-name" tabindex="-1" autofocus>CyberEnsō</h2>
+  <img src="/balance/img/enso.webp" width="1280" height="800" loading="lazy" alt="CyberEnsō, showing a brush circle made from a sentence">
+  <p>It turns a thought into a brush mark: sixty strokes drawn from a hash of your words, so changing a word changes the circle. The idea comes from <a href="https://enso.utsob.me/">Utsob’s generator</a>.</p>
+  <p class="links"><a href="https://cyberenso.vercel.app">Make a mark</a> <a href="https://github.com/rushhiii/cyberenso">Source code</a> <button type="button">Hang it back</button></p>
+</dialog>
+<dialog class="sheet" id="bashfolio" aria-labelledby="bashfolio-name">
+  <h2 id="bashfolio-name" tabindex="-1" autofocus>Bashfolio</h2>
+  <img src="/balance/img/bash.webp" width="1280" height="800" loading="lazy" alt="Bashfolio’s welcome banner and prompt in a dark terminal">
+  <p>A portfolio you explore by typing. It is a Unix shell in the browser, with Tab completion, history, eight themes and a small filesystem to wander through.</p>
+  <p class="links"><a href="https://rushi-bashfolio.netlify.app">Open the terminal</a> <a href="https://github.com/rushhiii/bashfolio">Source code</a> <button type="button">Hang it back</button></p>
+</dialog>
+<dialog class="sheet" id="cards" aria-labelledby="cards-name">
+  <h2 id="cards-name" tabindex="-1" autofocus>readme-cards</h2>
+  <img src="/balance/img/cards.webp" width="1280" height="800" loading="lazy" alt="The readme-cards builder, previewing a GitHub profile">
+  <p>Stats, streak, languages and badges for a GitHub profile. Type a username, pick a theme, copy the section. Builds on <a href="https://github.com/anuraghazra/github-readme-stats">github-readme-stats</a>.</p>
+  <p class="links"><a href="https://rushhiii-cards.vercel.app">Open the builder</a> <a href="https://github.com/rushhiii/readme-cards">Source code</a> <button type="button">Hang it back</button></p>
+</dialog>
+<dialog class="sheet" id="klyvanta" aria-labelledby="klyvanta-name">
+  <h2 id="klyvanta-name" tabindex="-1" autofocus>KlyvantaDocs</h2>
+  <img src="/balance/img/klyvanta.webp" width="1280" height="800" loading="lazy" alt="The KlyvantaDocs home page, with a live preview of a documentation page">
+  <p>An open-source starter that turns a folder of Markdown into a documentation site you own, in four looks, each light and dark.</p>
+  <p class="links"><a href="https://klyvanta-docs.vercel.app">Read the docs</a> <a href="https://github.com/rushhiii/klyvanta-docs">Source code</a> <button type="button">Hang it back</button></p>
+</dialog>
+<dialog class="sheet" id="marginalia" aria-labelledby="marginalia-name">
+  <h2 id="marginalia-name" tabindex="-1" autofocus>Marginalia</h2>
+  <img src="/balance/img/marginalia.webp" width="1280" height="800" loading="lazy" alt="The Eternal Confluence, with pieces of writing shelved as book spines">
+  <p>My archive of quotations, writings and notes. The pieces I choose go on a public bookshelf called The Eternal Confluence.</p>
+  <p class="links"><a href="https://rushis-confluence.vercel.app">Browse the shelf</a> <button type="button">Hang it back</button></p>
+</dialog>
 </body>
-
 </html>

@@ -1,0 +1,107 @@
+/* A painted wall with a mobile hung in front of it. Black sheet metal on one
+   side; the colour is on the back. */
+:root {
+  --wall: #a9c9c2;
+  --name: #bd3719;
+  --ink: #1d2422;
+  --metal: #1d2422;
+  --on-metal: #f6ead6;
+  --shade: rgb(24 52 48 / .3);
+  --text: "Schibsted Grotesk", system-ui, sans-serif;
+  --edge: 28px;
+  --out: cubic-bezier(.2, .8, .2, 1);
+}
+[data-night="on"] {
+  --wall: #16302d;
+  --name: #e0562f;
+  --ink: #f1e4cb;
+  --metal: #f1e4cb;
+  --on-metal: #1d2422;
+  --shade: rgb(3 14 13 / .55);
+  color-scheme: dark;
+}
+[data-id="viora"], #viora { --back: #f0b02f; --on-back: #1d2422; }
+[data-id="scriptable"], #scriptable { --back: #f8ecd8; --on-back: #1d2422; }
+[data-id="enso"], #enso { --back: #c8381b; --on-back: #fff3e2; }
+[data-id="bashfolio"], #bashfolio { --back: #1f5a4c; --on-back: #f8ecd8; }
+[data-id="cards"], #cards { --back: #274a8f; --on-back: #f8ecd8; }
+[data-id="klyvanta"], #klyvanta { --back: #ef9f93; --on-back: #1d2422; }
+[data-id="marginalia"], #marginalia { --back: #7a1f2b; --on-back: #f8ecd8; }
+[data-id="write"] { --back: #f8ecd8; --on-back: #1d2422; }
+[data-night="on"] [data-id="bashfolio"], [data-night="on"] #bashfolio { --back: #4f9a83; --on-back: #10201d; }
+[data-night="on"] [data-id="cards"], [data-night="on"] #cards { --back: #6f95dc; --on-back: #10201d; }
+[data-night="on"] [data-id="marginalia"], [data-night="on"] #marginalia { --back: #b8485a; --on-back: #fff3e2; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; background: var(--wall); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; transition: background-color 500ms var(--out); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink); font: 500 clamp(1.0625rem, 1.35vw, 1.5rem)/1.45 var(--text); overflow-x: clip; }
+p, h1, h2 { margin: 0; }
+a { color: inherit; text-underline-offset: .24em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+::selection { background: var(--name); color: #fff3e2; }
+
+main { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+h1 { font: 400 var(--name-size, 8.4vw)/1.5 "Boldonse", Impact, sans-serif; color: var(--name); white-space: nowrap; letter-spacing: .008em; }
+header { padding: 0 var(--edge); }
+#intro { max-width: 40em; text-wrap: pretty; }
+#hint { font-weight: 700; }
+
+#stage { position: relative; overflow-x: clip; }
+.set #stage { position: absolute; inset: 0; }
+#wires, #shadows { position: absolute; left: 0; top: 0; pointer-events: none; }
+#wires { width: 100%; height: 100%; }
+#shadows { inset: 0; opacity: 1; }
+.piece { display: inline-block; width: 150px; color: var(--on-metal); -webkit-tap-highlight-color: transparent; }
+.piece svg { display: block; width: 100%; height: auto; overflow: visible; }
+.piece path { fill: var(--metal); }
+.piece text { font: 700 20px var(--text); fill: currentColor; letter-spacing: -.02em; }
+.piece.back { color: var(--on-back); }
+.piece.back path { fill: var(--back); }
+#piece-enso { color: var(--ink); }
+.set .piece { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+.set .piece svg { pointer-events: visiblePainted; }
+.set #piece-enso svg, .coarse .piece svg { pointer-events: bounding-box; }
+.set .piece path { pointer-events: visible; }
+.piece:focus-visible { outline: none; }
+.piece:focus-visible path { stroke: var(--name); stroke-width: 6; paint-order: stroke; }
+.holding, .holding .piece { cursor: grabbing; }
+.piece[data-off] { visibility: hidden; }
+.shadow { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; filter: blur(5px); }
+.shadow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.shadow path { fill: var(--shade); }
+.shadow g { display: none; }
+
+footer { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 0 var(--edge) max(6px, env(safe-area-inset-bottom)); }
+footer nav, .switches { display: flex; gap: 0 22px; }
+footer a, footer button { display: inline-flex; align-items: center; min-height: 44px; font: 600 .9375rem/1 var(--text); }
+footer button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+footer button::before { content: ""; width: 14px; height: 14px; margin-right: 8px; border: 2px solid; border-radius: 50%; }
+footer button[aria-pressed="true"]::before { background: currentColor; }
+
+/* A piece taken down, turned over and read. It still hangs from the ceiling. */
+.sheet { position: fixed; inset: auto; margin: 0; width: min(476px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); padding: 34px 24px 12px; border: 0; background: var(--back); color: var(--on-back); overflow: auto; overscroll-behavior: contain; transform-origin: 50% 0; box-shadow: 22px 30px 34px -6px var(--shade); }
+.sheet::backdrop { background: transparent; }
+.sheet::before { content: ""; position: absolute; left: calc(50% - 6px); top: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--wall); }
+.sheet h2:focus { outline: none; }
+.sheet h2 { font: 400 1.45rem/1.7 "Boldonse", Impact, sans-serif; letter-spacing: -.02em; }
+.sheet img { display: block; width: 100%; height: auto; margin: 6px 0 16px; }
+.sheet p { font-size: 1.0625rem; text-wrap: pretty; }
+.sheet .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin-top: 4px; }
+.sheet .links a, .sheet button { display: inline-flex; align-items: center; min-height: 44px; font: 700 1rem/1 var(--text); }
+.sheet button { margin-left: auto; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+.sheet :focus-visible { outline-color: currentColor; }
+#line { position: fixed; z-index: 3; top: 0; width: 2px; background: var(--ink); transform-origin: 50% 0; pointer-events: none; }
+@media (hover: hover) { footer a:hover, footer button:hover, .sheet a:hover, .sheet button:hover { text-decoration: underline; text-decoration-thickness: 2px; } }
+
+@media (max-width: 899px) {
+  :root { --edge: 20px; }
+  body { font-size: 1rem; }
+  main { justify-content: flex-start; }
+  header { order: 2; }
+  .set #stage { position: relative; inset: auto; height: var(--stage); }
+  footer nav, .switches { gap: 0 16px; }
+  .sheet { padding: 32px 20px 8px; }
+  .sheet .links { gap: 0 18px; }
+}
+@media (scripting: enabled) { html:not(.set) :is(main, footer) { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html { transition: none; } }
