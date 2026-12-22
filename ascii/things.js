@@ -31,13 +31,13 @@ export function rushi() {
   const me = { group: g, wave: -1, ready: false };
   me.load = new GLTFLoader().loadAsync("/ascii/rushi.glb").then(({ scene }) => {
     // Black hair on a black page would vanish, so the darks are lifted until they can be typed.
-    const lift = { hair: 0x9a7a66, beard: 0x7d5c4b, shirt: 0x3f3b46, frame: 0xfff4dc, eye: 0x080605, skin: 0xd58f66, skin_warm: 0xbf7756, book: 0xc4364c, lip: 0xe0705f };
+    const lift = { hair: 0x9a7a66, hair2: 0xb8937a, iris: 0x8a4a26, beard: 0x5e4033, shirt: 0x3f3b46, frame: 0xfff4dc, eye: 0x080605, skin: 0xe09a70, skin_warm: 0xbf7756, book: 0xc4364c, lip: 0xff8a72 };
     scene.traverse((o) => {
       if (!o.isMesh) return;
       const m = o.material;
       if (lift[m.name] !== undefined) m.color.setHex(lift[m.name]);
       m.metalness = 0;
-      m.roughness = m.name === "hair" ? 0.38 : 0.75;
+      m.roughness = m.name.startsWith("hair") ? 0.38 : 0.75;
     });
     scene.position.y = -1.62;
     g.add(scene);
