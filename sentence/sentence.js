@@ -1,5 +1,5 @@
 import { fit, set } from "./setter.js";
-import { outline, ratio } from "./portrait.js";
+import { portraits } from "./portrait.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -7,6 +7,12 @@ const root = document.documentElement;
 const page = $("#page");
 const text = $("#text");
 const portrait = $("#portrait");
+const { alt, outline, ratio } = portraits[root.dataset.portrait];
+for (const [when, words] of [["day", alt], ["night", ""]]) {
+  const img = new Image();
+  Object.assign(img, { className: when === "day" ? "day" : "dusk", alt: words, draggable: false, src: `/sentence/portraits/${root.dataset.portrait}/${when}.webp` });
+  portrait.append(img);
+}
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const wide = matchMedia("(min-width: 900px) and (min-aspect-ratio: 6/5)");
 
