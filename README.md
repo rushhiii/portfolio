@@ -2,8 +2,7 @@
 
 # Rushi’s portfolio
 
-**One sentence that fills the screen, and makes room for me.**
-
+**One sentence that fills the screen, and makes room for me.**<br>
 Every word is a loose piece of type. Drag my portrait, or open a project, and the sentence sets itself again around it.
 
 [![Live site: rushhiii.vercel.app](https://img.shields.io/badge/Live%20site-rushhiii.vercel.app-e2a898?style=for-the-badge&labelColor=450d19)](https://rushhiii.vercel.app)
