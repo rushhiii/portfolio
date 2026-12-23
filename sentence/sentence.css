@@ -12,6 +12,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; transition: background-color 500ms var(--ease); }
+html { touch-action: pan-x pan-y; } /* scrolling only: no pinch or double-tap zoom */
 body { margin: 0; color: var(--ink); font: 400 1rem/1.45 var(--ui); overflow-x: clip; }
 img { display: block; }
 p { margin: 0; }

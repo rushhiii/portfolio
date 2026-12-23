@@ -16,6 +16,12 @@ for (const [when, words] of [["day", alt], ["night", ""]]) {
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const wide = matchMedia("(min-width: 900px) and (min-aspect-ratio: 6/5)");
 
+/* No zoom on touch screens. Safari ignores the viewport tag, so its pinch is cancelled here. */
+if (matchMedia("(any-pointer: coarse)").matches) {
+  for (const type of ["gesturestart", "gesturechange"]) document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+  document.addEventListener("touchmove", (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+}
+
 const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } },
