@@ -32,9 +32,9 @@ float lit(vec3 w,float r,float bias){ vec3 m=toMap(w); if(any(lessThan(m.xy,vec2
 vec3 lin(vec3 c){ return pow(c,vec3(2.2)); } vec3 out_(vec3 c){ return pow(c,vec3(1./2.2))+(grain(gl_FragCoord.xy+7.)-.5)/255.; }`;
 const SOLID_F = `#version 300 es
 precision highp float; in vec3 vW; in vec3 vN; flat in int vC; out vec4 o; uniform vec3 uPaint[4]; uniform vec3 uLamp; uniform float uGlow; uniform float uSoft; ${SHADE}
-void main(){ vec3 n=normalize(vN); float d=max(dot(n,uLamp),0.); float s=d>0.?lit(vW+n*1.2,uSoft,1.2):0.;
+void main(){ vec3 n=normalize(vN); float d=max(dot(n,uLamp),0.); float s=d>0.?lit(vW+n*2.2,uSoft,2.4):0.;
  vec3 c=lin(uPaint[vC]); vec3 sky=mix(vec3(.86,.50,.36),vec3(.80,.62,.52),n.y*.5+.5);
- c*=sky+vec3(.40,.60,.72)*d*s; c+=lin(uPaint[vC])*uGlow*.22; o=vec4(out_(min(c,1.)),1.); }`;
+ c*=sky+vec3(.33,.50,.60)*d*s; c+=lin(uPaint[vC])*uGlow*.22; o=vec4(out_(min(c,1.)),1.); }`;
 const WALL_V = `#version 300 es
 precision highp float; out vec2 v; void main(){ v=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.; gl_Position=vec4(v,.9999,1.); }`;
 const WALL_F = `#version 300 es
@@ -85,9 +85,9 @@ export function room(canvas) {
     gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.UNSIGNED_BYTE, false, 10, 9);
     return { vao, n: index.length };
   };
-  const pole = (() => { // a unit rod: 9px across, one pixel tall, stretched to the window
+  const pole = (() => { // a unit rod: 7px across, one pixel tall, stretched to the window
     const v = [], ix = [], K = 20;
-    for (let i = 0; i <= K; i++) for (const y of [0, 32]) { const a = i / K * Math.PI * 2; v.push([Math.cos(a) * 144, y, Math.sin(a) * 144, Math.cos(a) * 127, 0, Math.sin(a) * 127, 3]); }
+    for (let i = 0; i <= K; i++) for (const y of [0, 32]) { const a = i / K * Math.PI * 2; v.push([Math.cos(a) * 112, y, Math.sin(a) * 112, Math.cos(a) * 127, 0, Math.sin(a) * 127, 3]); }
     for (let i = 0; i < K; i++) { const q = i * 2; ix.push(q, q + 1, q + 2, q + 2, q + 1, q + 3); }
     const b = new DataView(new ArrayBuffer(v.length * 10));
     v.forEach((r, i) => { r.slice(0, 3).forEach((c, k) => b.setInt16(i * 10 + k * 2, c, true)); r.slice(3, 6).forEach((c, k) => b.setInt8(i * 10 + 6 + k, c)); b.setUint8(i * 10 + 9, r[6]); });
