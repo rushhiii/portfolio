@@ -39,8 +39,8 @@ export function rushi() {
       m.metalness = 0;
       m.roughness = m.name.startsWith("hair") ? 0.38 : 0.75;
     });
-    scene.scale.setScalar(1.5);
-    scene.position.y = -2.92;
+    scene.scale.setScalar(1.4);
+    scene.position.y = -2.86;
     g.add(scene);
     [me.head, me.arm, me.book] = ["Head", "ArmWave", "ArmBook"].map((n) => scene.getObjectByName(n));
     me.ready = true;
