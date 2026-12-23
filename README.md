@@ -7,8 +7,7 @@
 Every word is a loose piece of type. Drag my portrait, or open a project, and the sentence sets itself again around it.
 
 [![Live site: rushhiii.vercel.app](https://img.shields.io/badge/Live%20site-rushhiii.vercel.app-e2a898?style=for-the-badge&labelColor=450d19)](https://rushhiii.vercel.app)
-[![Hosted on Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-7a1f2b?style=for-the-badge&labelColor=450d19&logo=vercel&logoColor=f6d6ca)](https://vercel.com)
-
+[![Hosted on Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-7a1f2b?style=for-the-badge&labelColor=450d19&logo=vercel&logoColor=f6d6ca)](https://vercel.com)<br>
 ![Built with plain JavaScript](https://img.shields.io/badge/Plain-JavaScript-7a1f2b?style=for-the-badge&labelColor=450d19&logo=javascript&logoColor=f6d6ca)
 ![No build step](https://img.shields.io/badge/Build%20step-none-7a1f2b?style=for-the-badge&labelColor=450d19)
 [![All rights reserved](https://img.shields.io/badge/Rights-reserved-7a1f2b?style=for-the-badge&labelColor=450d19)](LICENSE)
