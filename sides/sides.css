@@ -1,0 +1,89 @@
+@font-face { font-family: Anybody; src: url(/sides/fonts/anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+:root { --ground: #ee5a2b; --bone: #fdeedb; --dark: #33101a; --x: 0px; --w: 100vw; --edge: 32px; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ground); color: var(--dark); font: 500 17px/1.42 Anybody, "Arial Narrow", sans-serif; font-stretch: 88%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { min-height: 100dvh; }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+h1, h2 { font: inherit; }
+ol { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--dark); outline-offset: 4px; }
+canvas { display: none; }
+
+/* Without WebGL or script: the same poster, set in type. */
+main { padding: var(--edge); max-width: 60rem; }
+header p { max-width: 22rem; }
+header p + p { margin-top: .8em; }
+#rows { margin: 2rem 0; }
+#rows .a, #rows .b { display: block; font-size: clamp(2.6rem, 11vw, 6rem); line-height: 1; font-weight: 900; font-stretch: 85%; text-transform: uppercase; color: var(--bone); }
+#rows .b { font-size: 1.5rem; color: var(--dark); margin-bottom: .6em; }
+#all, .how { display: none; }
+.panel { margin-top: 2.5rem; }
+.panel img { display: block; width: 100%; height: auto; }
+.text { padding-top: 1rem; max-width: 34rem; }
+.text p + p { margin-top: .7em; }
+.links a { white-space: nowrap; margin-right: 1.1em; font-weight: 700; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; }
+.mail { font-weight: 800; font-stretch: 100%; font-size: clamp(1.4rem, 5vw, 2.6rem); line-height: 1.15; }
+footer { padding: 0 var(--edge) var(--edge); }
+nav a { margin-right: 1.1em; }
+
+/* The tower */
+.live, .live body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.live body { position: fixed; inset: 0; }
+.live canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+.live main { padding: 0; max-width: none; }
+.live header { position: absolute; left: var(--edge); top: var(--top, 34px); width: var(--col, 300px); }
+.live .how { display: block; }
+.live #all { display: inline-block; margin-top: 1.1em; padding: .62em 1em .6em; background: var(--dark); color: var(--bone); font-weight: 700; }
+.live #all:hover { background: #4b1826; }
+.live #all:active { transform: translateY(1px); }
+.live footer { position: absolute; left: var(--edge); bottom: 28px; padding: 0; z-index: 3; }
+.live nav a { display: inline-block; padding-block: 6px; }
+.live #rows { margin: 0; }
+.live #rows li { position: absolute; left: var(--x); top: 0; width: var(--w); will-change: transform; }
+.live #rows button { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.live #rows h1, .live #rows h2 { height: 100%; }
+.live #rows button:active { cursor: grabbing; }
+.live #rows .a, .live #rows .b { font-size: 1px; opacity: 0; position: absolute; overflow: hidden; }
+.live #rows .last:not(.up) { visibility: hidden; }
+.live .panel { position: absolute; left: var(--x); top: var(--pt, 0); width: var(--w); height: var(--ph, auto); margin: 0; display: grid; grid-template-columns: 58fr 42fr; gap: 0; background: var(--bone); box-shadow: 34px 38px 60px -14px rgb(122 30 6 / .42); visibility: hidden; transform: perspective(1600px) rotateY(88deg); transition: transform .22s cubic-bezier(.6,0,.9,.4), visibility 0s .22s; z-index: 2; overflow-y: auto; scrollbar-width: none; }
+.live .panel.on { visibility: visible; transform: perspective(1600px); transition: transform .62s .16s cubic-bezier(.2,.75,.2,1); }
+.live .panel img, .live .pics { height: 100%; min-height: 0; object-fit: cover; object-position: 0 0; }
+.live .pics img { object-position: 50% 30%; }
+.live .panel .text { padding: 1.1em 1.3em 1.2em; font-size: 1.05em; max-width: none; }
+.live .panel.end { grid-template-columns: 1fr; }
+.live:not(.tall) .panel:not(.end) { grid-template-rows: minmax(0, auto); align-items: stretch; }
+.live .panel.end .text p:first-child { max-width: 26rem; }
+.live .mail { font-size: calc(var(--w) * .056); }
+.live .open header .how, .live .open #all { opacity: 0; visibility: hidden; }
+.live header p:first-child { font-size: clamp(20px, 1.72vw, 34px); line-height: 1.3; }
+.live:not(.tall) { font-size: clamp(16px, 1.33vw, 26px); }
+.live .how { text-wrap: balance; }
+.live header .how, .live #all { transition: opacity .25s; }
+.live main:not(.ready) header, .live:not(.ready) canvas { opacity: 0; }
+.live canvas { transition: opacity .5s; }
+.shut { display: none; }
+.live .shut { display: block; position: absolute; left: var(--edge); top: var(--shut, 40%); padding: .62em 1em .6em; border: 2px solid var(--dark); font-weight: 700; opacity: 0; visibility: hidden; transition: opacity .25s; z-index: 3; }
+.live .open .shut { opacity: 1; visibility: visible; }
+.live .shut:hover { background: var(--dark); color: var(--bone); }
+
+/* Phones and tall windows: words above, tower, links under it */
+.live.tall header { width: auto; right: var(--edge); }
+.live.tall header p:first-child { max-width: none; font-size: 15px; line-height: 1.36; }
+.live.tall header .how { display: none; }
+.live.tall header { transition: opacity .25s; }
+.live.tall .open header { opacity: 0; visibility: hidden; }
+.live.tall #all { position: fixed; right: var(--edge); bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0; font-size: 14px; }
+.live.tall footer { bottom: calc(14px + env(safe-area-inset-bottom)); }
+.live.tall footer a { font-size: 14px; margin-right: .75em; padding-block: 10px; }
+.live.tall .shut { left: auto; right: var(--edge); top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); font-size: 14px; }
+.live.tall .panel { grid-template-columns: 1fr; grid-auto-rows: max-content; }
+.live.tall .panel .text { font-size: 16px; padding: 14px 16px 10px; }
+.live.tall .mail { font-size: calc(var(--w) * .064); padding-bottom: 8px; }
+.live.tall .panel .links a { display: inline-block; padding-block: 8px; }
+.live.tall .panel img { height: auto; min-height: auto; }
+.live.tall .me .pics { height: 34dvh; grid-template-rows: 100%; }
+.live.tall .me .pics img { height: 100%; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; transition-delay: 0s !important; } }
