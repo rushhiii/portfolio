@@ -7,7 +7,7 @@
   document.documentElement.dataset.night = night ? "on" : "off";
 
   // One portrait per device: drawn at random on the first visit, then kept.
-  const mine = ["mirror", "film-soft", "profile"];
+  const mine = ["mirror", "film-bold", "profile"];
   let who = null;
   try { who = localStorage.getItem("sentence:portrait"); } catch { /* storage blocked */ }
   if (!mine.includes(who)) {
