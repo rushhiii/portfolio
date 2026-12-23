@@ -389,7 +389,7 @@ function stage() {
   W = page.clientWidth;
   H = innerHeight - page.offsetTop - foot();
   if (wide.matches) page.style.height = "";
-  const w = wide.matches ? Math.min(W * 0.27, (H * 0.62) / ratio) : Math.min(W * 0.46, 300);
+  const w = wide.matches ? Math.min(W * 0.34, (H * 0.62) / ratio) : Math.min(W * 0.5, 300);
   face.w = w;
   face.h = w * ratio;
   portrait.style.setProperty("--pw", `${w}px`);
