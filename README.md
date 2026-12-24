@@ -60,13 +60,14 @@ Vercel serves the same files as they are. [`.vercelignore`](.vercelignore) lists
 | `index.html` | The sentence, the seven projects and the link previews |
 | `sentence/` | Styles, scripts, fonts, pictures and portraits |
 | `api/`, `key/` | The portrait pin, and the locked page that sets it |
+| `links/` | The links page at `/links`, and the locked page that edits it, opened with the same key |
 | `sentence/portraits/archive/` | A portrait the site doesn’t use |
 | `assets/rushi_tech_resume.pdf` | My resume, linked from the page |
 | `assets/`, everything else | Files from the previous site, not uploaded |
 
 ## Credits
 
-- [Libre Caslon Condensed](https://fonts.google.com/specimen/Libre+Caslon+Condensed) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), both under the SIL Open Font License. The licences are next to the fonts.
+- [Libre Caslon Condensed](https://fonts.google.com/specimen/Libre+Caslon+Condensed) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), both under the SIL Open Font License. The links page adds [Archivo Black](https://fonts.google.com/specimen/Archivo+Black), under the same licence, and [Tabler Icons](https://tabler.io/icons), under MIT. The licences are next to the files.
 - CyberEnsō’s idea comes from [Utsob’s ensō generator](https://enso.utsob.me/), and readme-cards builds on [github-readme-stats](https://github.com/anuraghazra/github-readme-stats).
 
 ## Rights and contact

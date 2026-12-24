@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Edit links</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/sentence/night.js"></script>
+<link rel="stylesheet" href="/sentence/fonts.css">
+<link rel="stylesheet" href="/sentence/sentence.css">
+<link rel="stylesheet" href="/key/key.css">
+<link rel="stylesheet" href="/links/edit/edit.css">
+<script src="/links/edit/edit.js" type="module"></script>
+</head>
+<body>
+<main class="keeper">
+  <h1 id="now">&nbsp;</h1>
+
+  <form id="unlock" hidden>
+    <label for="key">Key</label>
+    <input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+    <button>Unlock</button>
+  </form>
+
+  <form id="edit" hidden novalidate>
+    <section class="top">
+      <label>Name<input name="name" maxlength="60" required></label>
+      <label>Line under it<input name="line" maxlength="200" placeholder="Optional"></label>
+    </section>
+    <section>
+      <h2>Links</h2>
+      <ol id="links"></ol>
+      <button type="button" class="plain" id="add-link">Add a link</button>
+    </section>
+    <section>
+      <h2>Icons</h2>
+      <ol id="icons"></ol>
+      <button type="button" class="plain" id="add-icon">Add an icon</button>
+    </section>
+    <div class="save"><button id="save">Save</button><a href="/links" target="_blank">See the page</a><p id="said" role="status"></p></div>
+  </form>
+  <p id="trouble" role="alert"></p>
+</main>
+
+<template id="row">
+  <li>
+    <div class="fields">
+      <label class="title">Title<input data-field="title" maxlength="120"></label>
+      <label>Address<input data-field="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="2000"></label>
+    </div>
+    <div class="moves">
+      <button type="button" class="plain" data-do="up">Up</button>
+      <button type="button" class="plain" data-do="down">Down</button>
+      <button type="button" class="plain" data-do="hide" aria-pressed="false">Hide</button>
+      <button type="button" class="plain" data-do="remove">Remove</button>
+    </div>
+  </li>
+</template>
+</body>
+</html>
