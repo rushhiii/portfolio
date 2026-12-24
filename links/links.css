@@ -1,4 +1,5 @@
 /* Sits on sentence.css, which holds the inks, the footer and Night. */
+@font-face { font-family: "Libre Caslon Condensed"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("/sentence/fonts/libre-caslon-condensed-italic-400-700-latin.woff2") format("woff2"); }
 :root { --disc: #cf8878; }
 [data-night="on"] { --disc: #b06d66; }
 #page { display: flex; flex-direction: column; gap: 36px; padding: env(safe-area-inset-top) 0 28px; }
@@ -16,8 +17,8 @@ header { display: grid; justify-items: start; gap: 14px; }
 .peek.is-on { clip-path: circle(51% at 50% 50%); }
 .peek img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: grayscale(1); mix-blend-mode: multiply; }
 .peek::after { content: ""; position: absolute; inset: 0; background: #450d19; mix-blend-mode: lighten; }
-h1 { font-size: clamp(3.5rem, 21vw, 6.5rem); line-height: 1; }
-.line { max-width: 34rem; margin-top: -10px; color: color-mix(in srgb, var(--ink) 78%, var(--ground)); font-size: 1.25rem; text-wrap: pretty; overflow-wrap: anywhere; }
+h1 { font-size: clamp(3rem, 17vw, 5.5rem); line-height: 1; }
+.line { max-width: 34rem; margin-top: -8px; font: italic 500 clamp(2rem, 9.5vw, 3rem)/1.1 var(--face); text-wrap: pretty; overflow-wrap: anywhere; }
 .icons { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-left: -7px; }
 .icons a { width: 48px; height: 48px; padding: 7px; }
 svg { display: block; width: 100%; height: 100%; }
@@ -32,7 +33,7 @@ li span { min-width: 0; padding-bottom: .12em; text-decoration: underline dotted
 li a { text-decoration: none; }
 li a.is-seen span { text-decoration-style: solid; text-decoration-thickness: .04em; }
 .main a { font-size: clamp(3rem, 15vw, 4.5rem); min-height: 1.24em; }
-.main svg { flex: none; width: .5em; height: .5em; margin-left: .22em; }
+.main svg { flex: none; align-self: flex-start; width: .3em; height: .3em; margin: .16em 0 0 .07em; } /* a superscript */
 .repos a { font-size: 1.5rem; }
 :is(li a, .icons a):active { background: var(--ink); color: var(--ground); }
 li a:active { box-shadow: 8px 0 0 var(--ink), -8px 0 0 var(--ink); }
@@ -45,9 +46,9 @@ li a:active { box-shadow: 8px 0 0 var(--ink), -8px 0 0 var(--ink); }
   #page { gap: 30px; }
   header { grid-template: 1fr auto / auto 1fr auto; align-items: end; column-gap: 36px; }
   .disc { width: clamp(220px, 35dvh, 340px); grid-row: span 2; }
-  h1 { font-size: clamp(5.5rem, 20vw - 90px, 13rem); line-height: .95; align-self: end; }
+  h1 { font-size: clamp(4.5rem, 10vw, 10rem); line-height: .95; align-self: end; }
   h1:nth-last-child(2) { grid-row: span 2; }
-  .line { grid-column: 2; margin-top: -4px; }
+  .line { grid-column: 2; margin-top: -4px; font-size: clamp(2.5rem, 4.2vw, 4.5rem); }
   .icons { grid-column: 3; grid-row: 1 / span 2; margin: 0 -7px 0 0; }
   .groups { grid-template-columns: 1.15fr 1fr 1.6fr; column-gap: 40px; }
   .groups > :only-child { grid-column: 1 / -1; }

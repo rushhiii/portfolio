@@ -82,7 +82,7 @@ $(".groups").addEventListener("pointerover", (e) => {
 }, { once: true });
 
 await Promise.race([
-  Promise.all(['500 100px "Libre Caslon Condensed"', '600 16px "Instrument Sans"'].map((face) => document.fonts.load(face))),
+  Promise.all(['500 100px "Libre Caslon Condensed"', 'italic 500 40px "Libre Caslon Condensed"', '600 16px "Instrument Sans"'].map((face) => document.fonts.load(face))),
   new Promise((r) => setTimeout(r, 1500)),
 ]);
 root.classList.add("is-shown");
