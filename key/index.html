@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Which portrait</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/sentence/night.js"></script>
+<link rel="stylesheet" href="/sentence/fonts.css">
+<link rel="stylesheet" href="/sentence/sentence.css">
+<link rel="stylesheet" href="/key/key.css">
+<script src="/key/key.js" type="module"></script>
+</head>
+<body>
+<main class="keeper">
+  <h1 id="now" aria-live="polite">&nbsp;</h1>
+
+  <form id="unlock" hidden>
+    <label for="key">Key</label>
+    <input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+    <button>Unlock</button>
+  </form>
+
+  <form id="choose" hidden>
+    <fieldset class="faces">
+      <legend class="unseen">Portrait</legend>
+      <label><input type="radio" name="who" value="mirror" required><img alt=""><span>White T-shirt</span></label>
+      <label><input type="radio" name="who" value="film-bold"><img alt=""><span>Black T-shirt</span></label>
+      <label><input type="radio" name="who" value="profile"><img alt=""><span>Profile</span></label>
+    </fieldset>
+    <div class="last">
+      <fieldset class="lengths">
+        <legend class="unseen">How long</legend>
+        <label><input type="radio" name="length" value="hour"><span>for an hour</span></label>
+        <label><input type="radio" name="length" value="day" checked><span>for a day</span></label>
+        <label><input type="radio" name="length" value="week"><span>for a week</span></label>
+        <label><input type="radio" name="length" value="open"><span>until I change it</span></label>
+      </fieldset>
+      <div class="acts">
+        <button>Show everyone</button>
+        <button type="button" id="random">Back to random</button>
+      </div>
+    </div>
+  </form>
+  <p id="trouble" role="alert"></p>
+</main>
+</body>
+</html>

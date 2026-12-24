@@ -3,6 +3,10 @@
 !/favicon.ico
 !/vercel.json
 !/sentence
+!/api
+!/key
+!/package.json
+!/package-lock.json
 !/assets
 /assets/*
 !/assets/rushi_tech_resume.pdf

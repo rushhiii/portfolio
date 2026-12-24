@@ -1,0 +1,29 @@
+.keeper { display: flex; flex-direction: column; gap: 22px; min-height: 100dvh; padding: 22px var(--edge) max(22px, env(safe-area-inset-bottom)); }
+.keeper h1 { margin: 0; max-width: 24em; font: 500 clamp(1.9rem, 3.6vw, 3.4rem)/1.06 var(--face); letter-spacing: -.012em; text-wrap: balance; }
+.keeper :where(fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.unseen, .keeper input[type="radio"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.keeper label { position: relative; }
+.keeper :is(.faces, .lengths) label { cursor: pointer; }
+
+#unlock { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
+#unlock label { flex-basis: 100%; font-weight: 600; margin-bottom: -8px; }
+#unlock input { width: min(100%, 22rem); min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid; border-radius: 0; background: none; color: inherit; font: 400 1.125rem/1.4 var(--ui); }
+
+#choose { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.keeper .faces { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0 clamp(8px, 4vw, 64px); }
+.faces label { display: flex; flex-direction: column; align-items: center; }
+.faces img { width: 100%; height: min(58dvh, 34vw); object-fit: contain; object-position: bottom; opacity: .4; transition: opacity 250ms var(--ease); }
+.faces :checked + img { opacity: 1; }
+.keeper label span { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline dotted transparent; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.keeper :checked ~ span { text-decoration: underline solid; text-decoration-thickness: 2px; }
+.keeper :focus-visible ~ span { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { .faces label:hover img { opacity: 1; } .keeper label:hover input:not(:checked) ~ span { text-decoration-color: currentColor; } }
+
+.last { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; }
+.lengths { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+.keeper button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 0; background: var(--ink); color: var(--ground); font: 600 1rem/1 var(--ui); cursor: pointer; }
+.keeper #random { padding: 0; background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.keeper button:disabled { opacity: .5; cursor: default; }
+#trouble:empty { display: none; }
+#trouble { font-weight: 600; }

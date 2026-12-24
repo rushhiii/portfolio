@@ -10,7 +10,10 @@
   const mine = ["mirror", "film-bold", "profile"];
   let who = null;
   try { who = localStorage.getItem("sentence:portrait"); } catch { /* storage blocked */ }
-  if (!mine.includes(who)) {
+  const { pin } = document.documentElement.dataset; // from /api/pin: the one everyone sees for now
+  if (mine.includes(pin)) {
+    who = pin; // not saved, so this device goes back to its own afterwards
+  } else if (!mine.includes(who)) {
     who = mine[Math.floor(Math.random() * mine.length)];
     try { localStorage.setItem("sentence:portrait", who); } catch { /* storage blocked */ }
   }

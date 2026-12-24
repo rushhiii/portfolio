@@ -24,7 +24,7 @@ Every word is a loose piece of type. Drag my portrait, or open a project, and th
 
 Seven projects, each a dotted word in the sentence: [Viora](https://viorastack.vercel.app), [Scriptable iOS Widgets](https://scriptablehub.vercel.app), [CyberEnsō](https://cyberenso.vercel.app), [Bashfolio](https://rushi-bashfolio.netlify.app), [readme-cards](https://rushhiii-cards.vercel.app), [KlyvantaDocs](https://klyvanta-docs.vercel.app) and [Marginalia](https://rushis-confluence.vercel.app). Open all seven and the ending of the sentence changes.
 
-There are three portraits. Your device draws one at random on the first visit and keeps it, so a friend may see a different one.
+There are three portraits. Your device draws one at random on the first visit and keeps it, so a friend may see a different one. Now and then I pin one for everybody; when the pin runs out, each device goes back to its own.
 
 <div align="center">
 
@@ -49,6 +49,8 @@ There is nothing to install or build. Serve the folder and open <http://localhos
 python -m http.server 8000
 ```
 
+The pin needs Vercel, a private Blob store and a `PORTRAIT_KEY`; without them the portrait is always the random one.
+
 Vercel serves the same files as they are. [`.vercelignore`](.vercelignore) lists what it uploads.
 
 ## Structure
@@ -57,6 +59,7 @@ Vercel serves the same files as they are. [`.vercelignore`](.vercelignore) lists
 | --- | --- |
 | `index.html` | The sentence, the seven projects and the link previews |
 | `sentence/` | Styles, scripts, fonts, pictures and portraits |
+| `api/`, `key/` | The portrait pin, and the locked page that sets it |
 | `sentence/portraits/archive/` | A portrait the site doesn’t use |
 | `assets/rushi_tech_resume.pdf` | My resume, linked from the page |
 | `assets/`, everything else | Files from the previous site, not uploaded |
