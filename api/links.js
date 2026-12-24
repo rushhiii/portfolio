@@ -64,11 +64,11 @@ const html = ({ name, line, icons, links }) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>${safe(name)} · Links</title>
-<meta name="description" content="${safe(line || "Where to find Tirth Patel, who goes by Rushi.")}">
+<meta name="description" content="Where to find Tirth Patel, who goes by Rushi.">
 <meta name="theme-color" content="#e2a898">
 <link rel="canonical" href="https://rushhiii.vercel.app/links">
 <meta property="og:title" content="${safe(name)}">
-<meta property="og:description" content="${safe(line || "Where to find Tirth Patel, who goes by Rushi.")}">
+<meta property="og:description" content="Where to find Tirth Patel, who goes by Rushi.">
 <meta property="og:url" content="https://rushhiii.vercel.app/links">
 <meta property="og:image" content="https://rushhiii.vercel.app/sentence/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">

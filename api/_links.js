@@ -9,8 +9,8 @@ export const GROUPS = { main: "", work: "Work", repos: "Repositories" };
 
 // Shown until the first save.
 export const FIRST = {
-  name: "@rushi",
-  line: "",
+  name: "Tirth Patel",
+  line: "@rushi",
   icons: ["https://instagram.com/the.tirth12", "https://linkedin.com/in/rushhiii", "mailto:rushiofficial1205@gmail.com"],
   links: [
     { group: "main", title: "GitHub", url: "https://github.com/rushhiii", hidden: false },
