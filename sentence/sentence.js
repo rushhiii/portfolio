@@ -405,7 +405,7 @@ function stage() {
   face.w = w;
   face.h = w * ratio;
   portrait.style.setProperty("--pw", `${w}px`);
-  if (wide.matches) { face.tx = W * 0.6; face.ty = H + foot() - face.h; }
+  if (wide.matches) { face.tx = W * 0.518; face.ty = H + foot() - face.h; }
   else { face.tx = W - w; face.ty = 0; }
   if (arrived || !wide.matches) { face.x = face.tx; face.y = face.ty; }
   showWords();
