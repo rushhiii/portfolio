@@ -56,13 +56,13 @@ const peek = $(".peek");
 const pictures = new Map();
 for (const a of document.querySelectorAll("[data-peek]")) {
   const show = () => {
-    const name = a.dataset.peek;
-    if (!pictures.has(name)) {
+    const src = a.dataset.peek;
+    if (!pictures.has(src)) {
       const img = new Image();
-      Object.assign(img, { src: `/sentence/img/${name}.webp`, alt: "" });
-      pictures.set(name, img);
+      Object.assign(img, { src, alt: "" });
+      pictures.set(src, img);
     }
-    const img = pictures.get(name);
+    const img = pictures.get(src);
     a.dataset.on = "";
     img.decode().then(() => {
       if (!("on" in a.dataset)) return; // moved on before it loaded

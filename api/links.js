@@ -36,12 +36,19 @@ export async function PUT(request) {
   return reply(page);
 }
 
-// The preview shown in the circle, by project address or repository.
+// The picture shown in the circle: a snapshot of the repository's README, or the project's own preview.
+const REPOS = ["portfolio", "viora", "Scriptable-iOSWidgets", "ScriptableDroid", "cyberenso", "bashfolio", "readme-cards", "klyvanta-docs", "Latex-Resume-Template", "rushhiii"];
 const PEEKS = [
-  [/viora/, "viora"], [/scriptablehub|Scriptable-iOSWidgets/, "scriptable"], [/cyberenso/, "enso"], [/bashfolio/, "bash"],
-  [/readme-cards|rushhiii-cards/, "cards"], [/klyvanta-docs/, "klyvanta"], [/rushis-confluence/, "marginalia"],
+  [/viora/, "viora"], [/scriptablehub/, "scriptable"], [/cyberenso/, "enso"], [/bashfolio/, "bash"],
+  [/rushhiii-cards/, "cards"], [/klyvanta-docs/, "klyvanta"], [/rushis-confluence/, "marginalia"],
 ];
-const peek = (url) => PEEKS.find(([match]) => match.test(url))?.[1];
+function peek(url) {
+  const name = /^https:\/\/github\.com\/rushhiii\/([^/]+)\/?$/i.exec(url)?.[1].toLowerCase();
+  const repo = REPOS.find((r) => r.toLowerCase() === name);
+  if (repo) return `/links/repos/${repo}.webp`;
+  const project = PEEKS.find(([match]) => match.test(url))?.[1];
+  return project && `/sentence/img/${project}.webp`;
+}
 
 const section = (group, heading, links) => links.length === 0 ? "" : `
     <section class="${group}">${heading && `
