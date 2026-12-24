@@ -53,16 +53,15 @@ markSeen();
 
 /* ---------- pointing at a project shows it in the circle */
 const peek = $(".peek");
+const hover = matchMedia("(hover: hover)");
 const pictures = new Map();
+function picture(src) {
+  if (!pictures.has(src)) pictures.set(src, Object.assign(new Image(), { src, alt: "" }));
+  return pictures.get(src);
+}
 for (const a of document.querySelectorAll("[data-peek]")) {
   const show = () => {
-    const src = a.dataset.peek;
-    if (!pictures.has(src)) {
-      const img = new Image();
-      Object.assign(img, { src, alt: "" });
-      pictures.set(src, img);
-    }
-    const img = pictures.get(src);
+    const img = picture(a.dataset.peek);
     a.dataset.on = "";
     img.decode().then(() => {
       if (!("on" in a.dataset)) return; // moved on before it loaded
@@ -75,7 +74,12 @@ for (const a of document.querySelectorAll("[data-peek]")) {
   a.addEventListener("pointerleave", hide);
   a.addEventListener("focus", () => { if (a.matches(":focus-visible")) show(); });
   a.addEventListener("blur", hide);
+  if (hover.matches && a.matches(":hover")) show(); // the mouse was already here
 }
+// Fetch them all once the mouse nears the links, so none is late.
+$(".groups").addEventListener("pointerover", (e) => {
+  if (e.pointerType === "mouse") document.querySelectorAll("[data-peek]").forEach((a) => picture(a.dataset.peek));
+}, { once: true });
 
 await Promise.race([
   Promise.all(['500 100px "Libre Caslon Condensed"', '600 16px "Instrument Sans"'].map((face) => document.fonts.load(face))),
