@@ -1,7 +1,7 @@
 import { dangerouslyDeleteByTag } from "@vercel/functions";
 import { icon, iconFor, nameFor } from "./_icons.js";
 import { allowed, locked, reply } from "./_key.js";
-import { clean, FIRST, readLinks, TAG, writeLinks } from "./_links.js";
+import { clean, FIRST, GROUPS, readLinks, TAG, writeLinks } from "./_links.js";
 
 const safe = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -36,38 +36,66 @@ export async function PUT(request) {
   return reply(page);
 }
 
+// The preview shown in the circle, by project address or repository.
+const PEEKS = [
+  [/viora/, "viora"], [/scriptablehub|Scriptable-iOSWidgets/, "scriptable"], [/cyberenso/, "enso"], [/bashfolio/, "bash"],
+  [/readme-cards|rushhiii-cards/, "cards"], [/klyvanta-docs/, "klyvanta"], [/rushis-confluence/, "marginalia"],
+];
+const peek = (url) => PEEKS.find(([match]) => match.test(url))?.[1];
+
+const section = (group, heading, links) => links.length === 0 ? "" : `
+    <section class="${group}">${heading && `
+      <h2>${heading}</h2>`}
+      <ul>${links.map(({ title, url }) => `
+        <li><a href="${safe(url)}"${peek(url) ? ` data-peek="${peek(url)}"` : ""}><span>${safe(title)}</span>${group === "main" ? icon(iconFor(url)) : ""}</a></li>`).join("")}
+      </ul>
+    </section>`;
+
 const html = ({ name, line, icons, links }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>${safe(name)} · Links</title>
 <meta name="description" content="${safe(line || "Where to find Tirth Patel, who goes by Rushi.")}">
-<meta name="theme-color" content="#0b1925">
+<meta name="theme-color" content="#e2a898">
 <link rel="canonical" href="https://rushhiii.vercel.app/links">
 <meta property="og:title" content="${safe(name)}">
 <meta property="og:description" content="${safe(line || "Where to find Tirth Patel, who goes by Rushi.")}">
 <meta property="og:url" content="https://rushhiii.vercel.app/links">
-<meta property="og:image" content="https://rushhiii.vercel.app/links/me.webp">
-<link rel="icon" href="/favicon.ico">
+<meta property="og:image" content="https://rushhiii.vercel.app/sentence/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48">
+<link rel="icon" href="/sentence/img/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/sentence/img/icon-180.png">
-<link rel="preload" href="/links/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/links/night.js" data-portrait></script>
+<link rel="stylesheet" href="/sentence/fonts.css">
+<link rel="stylesheet" href="/sentence/sentence.css">
 <link rel="stylesheet" href="/links/links.css">
 <script src="/links/links.js" type="module"></script>
 </head>
 <body>
-<button id="share" type="button" aria-label="Share this page" hidden>${icon("share")}</button>
-<main>
-  <img class="me" src="/links/me.webp" width="96" height="96" alt="Rushi in profile, with curly hair and glasses">
-  <h1>${safe(name)}</h1>${line && `\n  <p>${safe(line)}</p>`}
-  <nav class="icons" aria-label="Profiles">${icons.map((url) => `
-    <a href="${safe(url)}" aria-label="${safe(nameFor(url))}">${icon(iconFor(url))}</a>`).join("")}
-  </nav>
-  <ul>${links.filter((link) => !link.hidden).map(({ title, url }) => `
-    <li><a href="${safe(url)}">${icon(iconFor(url))}<span>${safe(title)}</span></a></li>`).join("")}
-  </ul>
+<main id="page">
+  <header>
+    <div class="disc">
+      <img class="me day" src="/sentence/portraits/mirror/day.webp" width="860" height="694" loading="lazy" alt="Tirth, in glasses and a white T-shirt, with a slight smile">
+      <img class="me dusk" src="/sentence/portraits/mirror/night.webp" width="860" height="694" loading="lazy" alt="Tirth, in glasses and a white T-shirt, with a slight smile">
+      <div class="peek" aria-hidden="true"></div>
+    </div>
+    <h1>${safe(name)}</h1>${line && `
+    <p class="line">${safe(line)}</p>`}
+    <nav class="icons" aria-label="Profiles">${icons.map((url) => `
+      <a href="${safe(url)}" aria-label="${safe(nameFor(url))}">${icon(iconFor(url))}</a>`).join("")}
+    </nav>
+  </header>
+  <div class="groups">${Object.entries(GROUPS).map(([group, heading]) => section(group, heading, links.filter((link) => link.group === group && !link.hidden))).join("")}
+  </div>
 </main>
-<p id="said" role="status"></p>
+<footer>
+  <button type="button" id="share">Share</button>
+  <span id="said" role="status"></span>
+  <button type="button" id="night" aria-pressed="false">Night</button>
+</footer>
 </body>
 </html>
 `;

@@ -67,7 +67,7 @@ Vercel serves the same files as they are. [`.vercelignore`](.vercelignore) lists
 
 ## Credits
 
-- [Libre Caslon Condensed](https://fonts.google.com/specimen/Libre+Caslon+Condensed) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), both under the SIL Open Font License. The links page adds [Archivo Black](https://fonts.google.com/specimen/Archivo+Black), under the same licence, and [Tabler Icons](https://tabler.io/icons), under MIT. The licences are next to the files.
+- [Libre Caslon Condensed](https://fonts.google.com/specimen/Libre+Caslon+Condensed) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), both under the SIL Open Font License. The links page uses [Phosphor Icons](https://phosphoricons.com), under MIT. The licences are next to the files.
 - CyberEnsō’s idea comes from [Utsob’s ensō generator](https://enso.utsob.me/), and readme-cards builds on [github-readme-stats](https://github.com/anuraghazra/github-readme-stats).
 
 ## Rights and contact

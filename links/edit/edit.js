@@ -19,10 +19,13 @@ function hide(row, yes) {
   button?.setAttribute("aria-pressed", yes);
   if (button) button.textContent = yes ? "Show" : "Hide";
 }
-function add(kind, { title = "", url = "", hidden = false } = {}) {
+function add(kind, { group = "main", title = "", url = "", hidden = false } = {}) {
   const row = $("#row").content.firstElementChild.cloneNode(true);
-  if (kind === "icons") row.querySelectorAll('.title, [data-do="hide"]').forEach((x) => x.remove());
-  else row.querySelector('[data-field="title"]').value = title;
+  if (kind === "icons") row.querySelectorAll('.title, .group, [data-do="hide"]').forEach((x) => x.remove());
+  else {
+    row.querySelector('[data-field="title"]').value = title;
+    row.querySelector('[data-field="group"]').value = group;
+  }
   row.querySelector('[data-field="url"]').value = url;
   hide(row, hidden);
   lists[kind].append(row);
@@ -63,7 +66,7 @@ function read() {
   const page = {
     name: check(edit.elements.name, edit.elements.name.value.trim()),
     line: edit.elements.line.value.trim(),
-    links: [...lists.links.children].map((row) => ({ title: check(field(row, "title"), field(row, "title").value.trim()), url: url(row), hidden: row.classList.contains("is-hidden") })),
+    links: [...lists.links.children].map((row) => ({ group: field(row, "group").value, title: check(field(row, "title"), field(row, "title").value.trim()), url: url(row), hidden: row.classList.contains("is-hidden") })),
     icons: [...lists.icons.children].map(url),
   };
   if (!first) return page;

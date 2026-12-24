@@ -1,30 +1,66 @@
-@font-face { font-family: "Archivo Black"; src: url("/links/fonts/archivo-black.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Libre Caslon Condensed"; font-weight: 400 700; src: url("/sentence/fonts/libre-caslon-condensed-400-700-normal-latin-fb3f3411.woff2") format("woff2"); font-display: swap; }
+/* Sits on sentence.css, which holds the inks, the footer and Night. */
+:root { --disc: #cf8878; }
+[data-night="on"] { --disc: #b06d66; }
+#page { display: flex; flex-direction: column; gap: 36px; padding: env(safe-area-inset-top) 0 28px; }
+h1, h2, ul { margin: 0; padding: 0; list-style: none; }
+h1, li { font-family: var(--face); font-weight: 500; letter-spacing: -.012em; overflow-wrap: anywhere; }
 
-:root { --night: #0b1925; color-scheme: dark; }
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { background: var(--night); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; color: #fff; font: 400 .9375rem/1.35 "Archivo Black", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-a { color: inherit; }
+/* ---------- me */
+header { display: grid; justify-items: start; gap: 14px; }
+.disc { position: relative; width: min(56vw, 240px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--disc); }
+.me { position: absolute; bottom: 0; left: -17%; width: 114%; height: auto; }
+.dusk, [data-night="on"] .day { display: none; }
+[data-night="on"] .dusk { display: block; }
+/* The circle shows the project being pointed at, printed in the same ink. */
+.peek { position: absolute; inset: 0; isolation: isolate; background: #f3cdbf; clip-path: circle(0% at 50% 50%); transition: clip-path 340ms var(--ease); }
+.peek.is-on { clip-path: circle(51% at 50% 50%); }
+.peek img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: grayscale(1); mix-blend-mode: multiply; }
+.peek::after { content: ""; position: absolute; inset: 0; background: #450d19; mix-blend-mode: lighten; }
+h1 { font-size: clamp(4rem, 23vw, 6.5rem); line-height: 1; }
+.line { max-width: 34rem; font-size: 1.125rem; text-wrap: pretty; overflow-wrap: anywhere; }
+.icons { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-left: -7px; }
+.icons a { width: 48px; height: 48px; padding: 7px; }
 svg { display: block; width: 100%; height: 100%; }
-:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
-main { display: flex; flex-direction: column; align-items: center; max-width: 608px; margin: 0 auto; padding: max(104px, calc(env(safe-area-inset-top) + 72px)) 14px max(48px, env(safe-area-inset-bottom)); }
-.me { display: block; border-radius: 50%; }
-h1 { margin: 14px 0 0; font: 700 1.75rem/1.2 "Libre Caslon Condensed", Georgia, serif; text-align: center; overflow-wrap: anywhere; }
-main p { margin: 6px 0 0; max-width: 32em; font: 400 1rem/1.45 system-ui, sans-serif; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+/* ---------- the links */
+.groups { display: grid; gap: 36px; }
+h2 { margin-bottom: 6px; font: 600 1rem/1.4 var(--ui); }
+li a { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: 44px; font-size: 1.875rem; line-height: 1.1; }
+li a, .icons a { transition: background-color 160ms ease-out, color 160ms ease-out; }
+/* Dotted until it has been opened, solid after, as on the home page. */
+li span { min-width: 0; padding-bottom: .12em; text-decoration: underline dotted; text-decoration-thickness: .06em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
+li a { text-decoration: none; }
+li a.is-seen span { text-decoration-style: solid; text-decoration-thickness: .04em; }
+.main a { font-size: clamp(3rem, 15vw, 4.5rem); min-height: 1.24em; }
+.main svg { flex: none; width: .5em; height: .5em; margin-left: .22em; }
+.repos a { font-size: 1.5rem; }
+:is(li a, .icons a):active { background: var(--ink); color: var(--ground); }
+li a:active { box-shadow: 8px 0 0 var(--ink), -8px 0 0 var(--ink); }
+@media (hover: hover) {
+  :is(li a, .icons a):hover { background: var(--ink); color: var(--ground); }
+  li a:hover { box-shadow: 8px 0 0 var(--ink), -8px 0 0 var(--ink); }
+}
 
-.icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 12px; }
-.icons a { width: 48px; height: 48px; padding: 8px; }
+@media (min-width: 900px) {
+  #page { gap: 30px; }
+  header { grid-template-columns: auto 1fr auto; align-items: end; column-gap: 36px; }
+  .disc { width: clamp(220px, 35dvh, 340px); grid-row: span 2; }
+  h1 { font-size: clamp(6rem, 13vw, 13rem); line-height: .95; align-self: end; }
+  h1:nth-last-child(2) { grid-row: span 2; }
+  .line { grid-column: 2; }
+  .icons { grid-column: 3; grid-row: 1 / span 2; margin: 0 -7px 0 0; }
+  .groups { grid-template-columns: 1.15fr 1fr 1.6fr; column-gap: 40px; }
+  .groups > :only-child { grid-column: 1 / -1; }
+  .repos ul { columns: 2; column-gap: 32px; }
+  .repos li { break-inside: avoid; }
+  .main a { font-size: clamp(3rem, 5.4vw, 6rem); }
+  li a { min-height: 42px; font-size: 1.75rem; }
+  .repos a { font-size: 1.4375rem; }
+}
 
-ul { width: 100%; margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
-li a { display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: 12px; min-height: 66px; padding: 12px 17px; border: 1px solid #ffffffb3; border-radius: 33px; text-align: center; text-decoration: none; transition: background-color 180ms ease-out, color 180ms ease-out, transform 120ms ease-out; }
-li svg { height: 30px; }
-li span { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
-li a:active { transform: scale(.985); }
-@media (hover: hover) { li a:hover { background: #fff; color: var(--night); } .icons a:hover, #share:hover { opacity: .7; } }
+footer button#share { padding: 0; text-decoration: underline; text-decoration-thickness: 1px; }
+footer button#share::before { display: none; }
+#said { flex: 1; margin-left: 18px; font-size: .9375rem; overflow-wrap: anywhere; }
 
-#share { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; padding: 11px; border: 0; border-radius: 14px; background: #ffffff1f; color: inherit; cursor: pointer; }
-#said { position: fixed; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); margin: 0; text-align: center; }
-@media (prefers-reduced-motion: reduce) { li a { transition: none; } li a:active { transform: none; } }
+@media (scripting: enabled) { html:not(.is-shown) :is(#page, footer) { animation: show 0s 3s forwards; } }
+@keyframes show { to { opacity: 1; } }
