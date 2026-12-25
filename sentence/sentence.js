@@ -1,4 +1,4 @@
-import { fit, set } from "./setter.js";
+import { blocked, fit, set } from "./setter.js";
 import { portraits } from "./portrait.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -150,6 +150,7 @@ function reset({ grow = true } = {}) {
     const at = live.findIndex((w) => w.el.contains(plate.link));
     plate.x = (W - plate.w) / 2;
     plate.y = Math.max(result.places[at].y + result.lead * 1.25, face.y + face.h + 12);
+    Object.assign(plate, { tx: plate.x, ty: plate.y });
     result = set(ems, space, fixed, [...me, { x: -1, y: plate.y, w: W + 2, h: plate.h + 14 }], W, 1e5);
   }
   apply(result, live);
@@ -161,7 +162,7 @@ function settle() { // jump to the end
   for (const w of words) Object.assign(w, { x: w.tx, y: w.ty, vx: 0, vy: 0 });
   zoom = 1;
   vzoom = 0;
-  if (!face.free) Object.assign(face, { x: face.tx, y: face.ty, vx: 0, vy: 0 });
+  for (const o of [face, plate]) if (o && !o.free) Object.assign(o, { x: o.tx, y: o.ty, vx: 0, vy: 0 });
 }
 function draw() {
   for (const w of words) w.el.style.transform = `translate(${w.x.toFixed(2)}px, ${w.y.toFixed(2)}px) scale(${zoom.toFixed(4)})`;
@@ -195,13 +196,15 @@ function frame(now) {
       Object.assign(o, kept);
       if (Math.hypot(o.vx, o.vy) < 14) {
         Object.assign(o, { free: false, vx: 0, vy: 0, tx: o.x, ty: o.y });
+        part(o);
         reset();
       } else reset({ grow: false });
       moving = true;
-    } else if (o === face && busy(o)) {
+    } else if (busy(o)) {
       for (let t = passed; t > 0; t -= 1 / 120) spring(o, 60, 14, Math.min(t, 1 / 120));
-      if (!busy(o)) Object.assign(o, { x: o.tx, y: o.ty, vx: 0, vy: 0 });
-      reset({ grow: false });
+      const there = !busy(o);
+      if (there) Object.assign(o, { x: o.tx, y: o.ty, vx: 0, vy: 0 });
+      reset({ grow: there });
       moving = true;
     }
   }
@@ -225,7 +228,7 @@ function frame(now) {
 }
 function go() {
   if (still.matches) {
-    if (!face.free && !held) { face.x = face.tx; face.y = face.ty; reset(); }
+    if (!held) { for (const o of [face, plate]) if (o) Object.assign(o, { x: o.tx, y: o.ty }); reset(); }
     settle();
     draw();
     return;
@@ -262,6 +265,7 @@ function handle(el, thingOf) {
     Object.assign(thing, within(thing, e.clientX - held.dx, e.clientY - held.dy));
     thing.tx = thing.x;
     thing.ty = thing.y;
+    if (thing === face) face.back = null; // moved by hand: this is where I stand now
     trail.push([e.timeStamp, e.clientX, e.clientY]);
     while (trail.length > 2 && e.timeStamp - trail[0][0] > 90) trail.shift();
     reset({ grow: false });
@@ -277,7 +281,7 @@ function handle(el, thingOf) {
     const fresh = b && e.timeStamp - b[0] < 60;
     const cap = (v) => Math.max(-2600, Math.min(2600, v));
     if (t > 0.01 && fresh && !still.matches) Object.assign(thing, { vx: cap((b[1] - a[1]) / t), vy: cap((b[2] - a[2]) / t), free: true });
-    else reset();
+    else { part(thing); reset(); }
     go();
   };
   el.addEventListener("pointerup", drop);
@@ -301,27 +305,51 @@ function size_(p) {
   p.h = p.el.offsetHeight;
 }
 
-/* Try a grid of spots; keep the one that leaves the type largest, near the word if it can. */
-function findRoom(p) {
-  if (!wide.matches) return;
-  const live = words.filter(shown);
-  const ems = live.map((w) => w.em);
-  const word = live.find((w) => w.el.contains(p.link));
-  const me = { x: face.tx, y: face.ty, w: face.w, h: face.h, rows: outline };
+/* Would my outline, standing at one spot, touch the project at another? */
+function clash(me, p) {
+  const block = blocked({ x: me.x, y: me.y, w: face.w, h: face.h, rows: outline }, p.y, p.y + plate.h, 10);
+  return Boolean(block) && block[0] < p.x + plate.w && block[1] > p.x;
+}
+const spots = (o) => [0, 0.25, 0.5, 0.75, 1].flatMap((fx) => [0, 0.5, 1].map((fy) => ({ x: fx * (W - o.w), y: fy * Math.max(H - o.h, 0) })));
+const apart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / Math.hypot(W, H);
+
+/* Of these pairs of spots, the one that leaves the type largest with the least travel. */
+function choose(pairs, travel) {
+  const ems = words.filter(shown).map((w) => w.em);
   let best = null;
-  for (const fx of [0, 0.25, 0.5, 0.75, 1]) for (const fy of [0, 0.5, 1]) {
-    const x = fx * (W - p.w);
-    const y = fy * Math.max(H - p.h, 0);
-    const over = Math.max(0, Math.min(x + p.w, me.x + me.w * 0.95) - Math.max(x, me.x + me.w * 0.05))
-      * Math.max(0, Math.min(y + p.h, me.y + me.h) - Math.max(y, me.y));
-    if (over > 0) continue;
-    const result = fit(ems, space, [me, ...boxes({ ...p, x, y })], W, H, 14, 150);
+  for (const [me, p] of pairs) {
+    if (clash(me, p)) continue;
+    const result = fit(ems, space, [{ ...me, w: face.w, h: face.h, rows: outline }, ...boxes({ ...plate, ...p })], W, H, 14, 150);
     if (!result) continue;
-    const far = Math.hypot(x + p.w / 2 - word.x, y + p.h / 2 - word.y) / Math.hypot(W, H);
-    const score = result.size * (1 - 0.18 * far);
-    if (!best || score > best.score) best = { x, y, score };
+    const score = result.size * (1 - travel(me, p));
+    if (!best || score > best.score) best = { me, p, score };
   }
-  Object.assign(p, best || { x: 0, y: 0 });
+  return best;
+}
+function send(best) {
+  if (!best) return;
+  if (best.me.x !== face.tx || best.me.y !== face.ty) {
+    face.back ||= { tx: face.tx, ty: face.ty }; // where I stood, for when the project closes
+    Object.assign(face, { tx: best.me.x, ty: best.me.y });
+  }
+  Object.assign(plate, { tx: best.p.x, ty: best.p.y });
+}
+
+/* Room for the project, near `from`. I only move when there is none with me here. */
+function findRoom(from) {
+  if (!wide.matches) return;
+  const me = { x: face.tx, y: face.ty };
+  const far = (p) => 0.18 * apart({ x: p.x + plate.w / 2, y: p.y + plate.h / 2 }, from);
+  send(choose(spots(plate).map((p) => [me, p]), (_, p) => far(p))
+    || choose(spots(face).flatMap((m) => spots(plate).map((p) => [m, p])), (m, p) => far(p) + 0.18 * apart(m, me)));
+}
+/* Put down on top of each other: the one that wasn't touched steps aside. */
+function part(kept) {
+  if (!plate || !wide.matches || !clash(face, plate)) return;
+  const p = { x: plate.x, y: plate.y };
+  const moved = kept === plate && choose(spots(face).map((m) => [m, p]), (m) => 0.4 * apart(m, face));
+  if (moved) send(moved);
+  else findRoom({ x: p.x + plate.w / 2, y: p.y + plate.h / 2 });
 }
 
 function shut(el) {
@@ -334,6 +362,7 @@ function open(id, { quiet = false } = {}) {
     shut(plate.el);
     plate = null;
   }
+  if (face.back) { Object.assign(face, face.back); face.back = null; }
   opened = id;
   history.replaceState(null, "", id ? `#${id}` : location.pathname);
   if (id) {
@@ -341,14 +370,15 @@ function open(id, { quiet = false } = {}) {
     const el = document.getElementById(id);
     link.setAttribute("aria-expanded", "true");
     el.hidden = false;
-    plate = { el, link, round: el.classList.contains("round"), x: 0, y: 0, vx: 0, vy: 0, shapes: boxes };
+    plate = { el, link, round: el.classList.contains("round"), x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, shapes: boxes };
     size_(plate);
     const first = seen.size;
     seen.add(id);
     if (seen.size !== first) store.set("sentence:seen", [...seen].join());
     markSeen();
     showWords();
-    findRoom(plate);
+    findRoom(words.find((w) => w.el.contains(link)));
+    Object.assign(plate, { x: plate.tx, y: plate.ty });
     reset();
     if (!still.matches) {
       const from = link.getBoundingClientRect();
@@ -407,9 +437,15 @@ function stage() {
   portrait.style.setProperty("--pw", `${w}px`);
   if (wide.matches) { face.tx = W * 0.518; face.ty = H + foot() - face.h; }
   else { face.tx = W - w; face.ty = 0; }
+  face.back = null;
   if (arrived || !wide.matches) { face.x = face.tx; face.y = face.ty; }
   showWords();
-  if (plate) { size_(plate); findRoom(plate); }
+  if (plate) {
+    size_(plate);
+    findRoom(words.find((w) => w.el.contains(plate.link)));
+    Object.assign(plate, { x: plate.tx, y: plate.ty });
+    if (arrived) Object.assign(face, { x: face.tx, y: face.ty });
+  }
   reset();
 }
 

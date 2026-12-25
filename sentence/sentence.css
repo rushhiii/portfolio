@@ -21,7 +21,7 @@ a { color: inherit; }
 ::selection { background: var(--ink); color: var(--ground); }
 
 #page { position: relative; margin: 22px var(--edge) 0; min-height: calc(100dvh - var(--foot) - 22px); }
-#text { font: 500 clamp(1.9rem, 4.1vw, 4.5rem)/1.04 var(--face); letter-spacing: -.012em; }
+#text { font: 500 clamp(1.9rem, 4.1vw, 4.5rem)/1.09 var(--face); letter-spacing: -.012em; }
 #text h1 { display: inline; margin: 0; font: inherit; letter-spacing: inherit; }
 .ending { display: none; }
 
@@ -34,8 +34,9 @@ a { color: inherit; }
 /* A project: dotted until it has been opened, solid after. */
 #text a { text-decoration: underline dotted; text-decoration-thickness: .055em; text-underline-offset: .13em; text-decoration-skip-ink: none; }
 #text a.is-seen, #text .ending a, #text .word[data-group="ending"] a { text-decoration-style: solid; }
-#text a[aria-expanded="true"] { background: var(--ink); color: var(--ground); text-decoration-color: transparent; box-shadow: .1em 0 0 var(--ink), -.1em 0 0 var(--ink); }
+#text ::selection { background: color-mix(in srgb, var(--ink) 28%, transparent); color: var(--ink); } /* see-through: the lines sit too close for a solid box */
 @media (hover: hover) { #text a:hover { text-decoration-style: solid; text-decoration-thickness: .1em; } }
+#text a[aria-expanded="true"] { text-decoration-style: solid; text-decoration-thickness: .12em; }
 
 .portrait, .plate { position: absolute; left: 0; top: 0; }
 .portrait { width: var(--pw, 300px); z-index: 3; }

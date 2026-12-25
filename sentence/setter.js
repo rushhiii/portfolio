@@ -1,7 +1,7 @@
 /* The typesetter: puts words on lines, around whatever is in the way.
    Pure functions, no DOM. Lengths in px; word widths are in em. */
 
-const LEAD = 1.04;
+const LEAD = 1.09; // an l under a y touches it below 1.08
 const LOOSEST = 0.34; // em added to a word space before a line is left ragged
 const NARROWEST = 3.4; // em; a gap thinner than this is left empty
 
@@ -93,7 +93,7 @@ export function fit(words, space, shapes, width, height, min, max) {
     const tried = set(words, space, top * (1 - k * 0.01), shapes, width, height);
     if (tried && cost(tried) < cost(best)) best = tried;
   }
-  for (const leading of [1.16, 1.13, 1.1, 1.07]) {
+  for (const leading of [1.16, 1.14, 1.12, 1.1]) {
     const tried = set(words, space, best.size, shapes, width, height, leading);
     if (tried && tried.loose <= best.loose + 0.15) return tried;
   }
