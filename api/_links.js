@@ -25,7 +25,6 @@ export const FIRST = {
     { group: "repos", title: "portfolio", url: "https://github.com/rushhiii/portfolio", hidden: false },
     { group: "repos", title: "viora", url: "https://github.com/rushhiii/viora", hidden: false },
     { group: "repos", title: "Scriptable-iOSWidgets", url: "https://github.com/rushhiii/Scriptable-iOSWidgets", hidden: false },
-    { group: "repos", title: "ScriptableDroid", url: "https://github.com/rushhiii/ScriptableDroid", hidden: false },
     { group: "repos", title: "cyberenso", url: "https://github.com/rushhiii/cyberenso", hidden: false },
     { group: "repos", title: "bashfolio", url: "https://github.com/rushhiii/bashfolio", hidden: false },
     { group: "repos", title: "readme-cards", url: "https://github.com/rushhiii/readme-cards", hidden: false },

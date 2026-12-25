@@ -37,7 +37,7 @@ export async function PUT(request) {
 }
 
 // The picture shown in the circle: a snapshot of the repository's README, or the project's own preview.
-const REPOS = ["portfolio", "viora", "Scriptable-iOSWidgets", "ScriptableDroid", "cyberenso", "bashfolio", "readme-cards", "klyvanta-docs", "Latex-Resume-Template", "rushhiii"];
+const REPOS = ["portfolio", "viora", "Scriptable-iOSWidgets", "cyberenso", "bashfolio", "readme-cards", "klyvanta-docs", "Latex-Resume-Template", "rushhiii"];
 const PEEKS = [
   [/viora/, "viora"], [/scriptablehub/, "scriptable"], [/cyberenso/, "enso"], [/bashfolio/, "bash"],
   [/rushhiii-cards/, "cards"], [/klyvanta-docs/, "klyvanta"], [/rushis-confluence/, "marginalia"],
