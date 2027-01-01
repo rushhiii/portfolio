@@ -4,6 +4,8 @@ import { allowed, locked, reply } from "./_key.js";
 import { clean, FIRST, GROUPS, readLinks, TAG, writeLinks } from "./_links.js";
 
 const safe = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// An email address opens a new email in Gmail; the editor still keeps the plain address.
+const href = (url) => url.startsWith("mailto:") ? `https://mail.google.com/mail/?view=cm&fs=1&to=${url.slice(7)}` : url;
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 /* /links is this function. With ?edit it hands the editor the raw list instead. */
@@ -54,7 +56,7 @@ const section = (group, heading, links) => links.length === 0 ? "" : `
     <section class="${group}">${heading && `
       <h2>${heading}</h2>`}
       <ul>${links.map(({ title, url }) => `
-        <li><a href="${safe(url)}"${peek(url) ? ` data-peek="${peek(url)}"` : ""}><span>${safe(title)}</span>${group === "main" ? icon(iconFor(url)) : ""}</a></li>`).join("")}
+        <li><a href="${safe(href(url))}"${peek(url) ? ` data-peek="${peek(url)}"` : ""}><span>${safe(title)}</span>${group === "main" ? icon(iconFor(url)) : ""}</a></li>`).join("")}
       </ul>
     </section>`;
 
@@ -92,7 +94,7 @@ const html = ({ name, line, icons, links }) => `<!doctype html>
     <h1>${safe(name)}</h1>${line && `
     <p class="line">${safe(line)}</p>`}
     <nav class="icons" aria-label="Profiles">${icons.map((url) => `
-      <a href="${safe(url)}" aria-label="${safe(nameFor(url))}">${icon(iconFor(url))}</a>`).join("")}
+      <a href="${safe(href(url))}" aria-label="${safe(nameFor(url))}">${icon(iconFor(url))}</a>`).join("")}
     </nav>
   </header>
   <div class="groups">${Object.entries(GROUPS).map(([group, heading]) => section(group, heading, links.filter((link) => link.group === group && !link.hidden))).join("")}
